@@ -147,11 +147,23 @@ def audit(out):
                 after[key] - before[key] == s["leader_" + key],
                 label + " leader counters",
             )
+        batches = s["leader_batches"]
+        advanced = after["commit"] - before["commit"]
+        # In a stable term each append writes one frame. A synced commit watermark
+        # can cover multiple entries if a timed-out batch later catches up.
+        watermark_syncs = s["leader_syncs"] - batches
         required(
-            s["leader_commands"] == 1500
-            and s["leader_syncs"] >= 2 * s["leader_batches"],
-            label + " durable commit",
+            before["last"] == before["commit"]
+            and after["last"] == after["commit"]
+            and advanced == after["last"] - before["last"] == batches
+            and s["leader_commands"] == 1500
+            and 1 <= watermark_syncs <= advanced,
+            label + " durable append and commit watermarks",
         )
+        if s["extra_attempts"] == 0:
+            required(
+                watermark_syncs == batches, label + " serial commit without retries"
+            )
         maximum = {"single": 1, "fixed": 16, "adaptive": 32}[p]
         required(
             s["leader_batches"] <= 1500 <= maximum * s["leader_batches"],

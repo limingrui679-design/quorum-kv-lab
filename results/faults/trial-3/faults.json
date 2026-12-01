@@ -1,0 +1,401 @@
+{
+  "events": [
+    {
+      "event": "first leader elected",
+      "members": {
+        "0": {
+          "batches": 0,
+          "commands": 0,
+          "commit": 0,
+          "id": 0,
+          "isolated": false,
+          "last": 1,
+          "leader": 1,
+          "role": "follower",
+          "syncs": 3,
+          "term": 1
+        },
+        "1": {
+          "batches": 0,
+          "commands": 0,
+          "commit": 1,
+          "id": 1,
+          "isolated": false,
+          "last": 1,
+          "leader": 1,
+          "role": "leader",
+          "syncs": 3,
+          "term": 1
+        },
+        "2": {
+          "batches": 0,
+          "commands": 0,
+          "commit": 1,
+          "id": 2,
+          "isolated": false,
+          "last": 1,
+          "leader": 1,
+          "role": "follower",
+          "syncs": 4,
+          "term": 1
+        }
+      },
+      "time_ms": 565.597
+    },
+    {
+      "event": "acknowledged writer killed",
+      "members": {
+        "0": {
+          "batches": 0,
+          "commands": 0,
+          "commit": 2,
+          "id": 0,
+          "isolated": false,
+          "last": 2,
+          "leader": 1,
+          "role": "follower",
+          "syncs": 6,
+          "term": 1
+        },
+        "2": {
+          "batches": 0,
+          "commands": 0,
+          "commit": 2,
+          "id": 2,
+          "isolated": false,
+          "last": 2,
+          "leader": 1,
+          "role": "follower",
+          "syncs": 6,
+          "term": 1
+        }
+      },
+      "time_ms": 588.125
+    },
+    {
+      "event": "successor returned the confirmed write",
+      "members": {
+        "0": {
+          "batches": 0,
+          "commands": 0,
+          "commit": 4,
+          "id": 0,
+          "isolated": false,
+          "last": 4,
+          "leader": 2,
+          "role": "follower",
+          "syncs": 12,
+          "term": 2
+        },
+        "2": {
+          "batches": 1,
+          "commands": 1,
+          "commit": 4,
+          "id": 2,
+          "isolated": false,
+          "last": 4,
+          "leader": 2,
+          "role": "leader",
+          "syncs": 11,
+          "term": 2
+        }
+      },
+      "time_ms": 1136.448
+    },
+    {
+      "event": "restarted node caught up",
+      "members": {
+        "0": {
+          "batches": 0,
+          "commands": 0,
+          "commit": 4,
+          "id": 0,
+          "isolated": false,
+          "last": 4,
+          "leader": 2,
+          "role": "follower",
+          "syncs": 12,
+          "term": 2
+        },
+        "1": {
+          "batches": 0,
+          "commands": 0,
+          "commit": 4,
+          "id": 1,
+          "isolated": false,
+          "last": 4,
+          "leader": 2,
+          "role": "follower",
+          "syncs": 3,
+          "term": 2
+        },
+        "2": {
+          "batches": 1,
+          "commands": 1,
+          "commit": 4,
+          "id": 2,
+          "isolated": false,
+          "last": 4,
+          "leader": 2,
+          "role": "leader",
+          "syncs": 11,
+          "term": 2
+        }
+      },
+      "time_ms": 1200.184
+    },
+    {
+      "event": "majority committed while isolated leader had a conflicting suffix",
+      "members": {
+        "0": {
+          "batches": 0,
+          "commands": 0,
+          "commit": 7,
+          "id": 0,
+          "isolated": false,
+          "last": 7,
+          "leader": 1,
+          "role": "follower",
+          "syncs": 20,
+          "term": 3
+        },
+        "1": {
+          "batches": 2,
+          "commands": 2,
+          "commit": 7,
+          "id": 1,
+          "isolated": false,
+          "last": 7,
+          "leader": 1,
+          "role": "leader",
+          "syncs": 10,
+          "term": 3
+        },
+        "2": {
+          "batches": 2,
+          "commands": 2,
+          "commit": 4,
+          "id": 2,
+          "isolated": true,
+          "last": 5,
+          "leader": 2,
+          "role": "leader",
+          "syncs": 12,
+          "term": 2
+        }
+      },
+      "time_ms": 2309.059
+    },
+    {
+      "event": "partition healed and duplicate commands preserved the original responses",
+      "members": {
+        "0": {
+          "batches": 0,
+          "commands": 0,
+          "commit": 12,
+          "id": 0,
+          "isolated": false,
+          "last": 12,
+          "leader": 1,
+          "role": "follower",
+          "syncs": 30,
+          "term": 3
+        },
+        "1": {
+          "batches": 7,
+          "commands": 7,
+          "commit": 12,
+          "id": 1,
+          "isolated": false,
+          "last": 12,
+          "leader": 1,
+          "role": "leader",
+          "syncs": 20,
+          "term": 3
+        },
+        "2": {
+          "batches": 2,
+          "commands": 2,
+          "commit": 12,
+          "id": 2,
+          "isolated": false,
+          "last": 12,
+          "leader": 1,
+          "role": "follower",
+          "syncs": 24,
+          "term": 3
+        }
+      },
+      "time_ms": 2411.175
+    },
+    {
+      "event": "completed 360 contended client operations across a second leader exit",
+      "members": {
+        "0": {
+          "batches": 55,
+          "commands": 322,
+          "commit": 75,
+          "id": 0,
+          "isolated": false,
+          "last": 75,
+          "leader": 0,
+          "role": "leader",
+          "syncs": 158,
+          "term": 6
+        },
+        "2": {
+          "batches": 2,
+          "commands": 2,
+          "commit": 75,
+          "id": 2,
+          "isolated": false,
+          "last": 75,
+          "leader": 0,
+          "role": "follower",
+          "syncs": 152,
+          "term": 6
+        }
+      },
+      "time_ms": 5027.556
+    },
+    {
+      "event": "all three nodes restarted from their own journals",
+      "members": {
+        "0": {
+          "batches": 0,
+          "commands": 0,
+          "commit": 79,
+          "id": 0,
+          "isolated": false,
+          "last": 79,
+          "leader": 2,
+          "role": "follower",
+          "syncs": 10,
+          "term": 7
+        },
+        "1": {
+          "batches": 0,
+          "commands": 0,
+          "commit": 79,
+          "id": 1,
+          "isolated": false,
+          "last": 79,
+          "leader": 2,
+          "role": "follower",
+          "syncs": 11,
+          "term": 7
+        },
+        "2": {
+          "batches": 3,
+          "commands": 3,
+          "commit": 79,
+          "id": 2,
+          "isolated": false,
+          "last": 79,
+          "leader": 2,
+          "role": "leader",
+          "syncs": 9,
+          "term": 7
+        }
+      },
+      "time_ms": 5676.834
+    },
+    {
+      "event": "all persisted committed logs and state digests agreed",
+      "members": {
+        "0": {
+          "batches": 0,
+          "commands": 0,
+          "commit": 79,
+          "id": 0,
+          "isolated": false,
+          "last": 79,
+          "leader": 2,
+          "role": "follower",
+          "syncs": 10,
+          "term": 7
+        },
+        "1": {
+          "batches": 0,
+          "commands": 0,
+          "commit": 79,
+          "id": 1,
+          "isolated": false,
+          "last": 79,
+          "leader": 2,
+          "role": "follower",
+          "syncs": 11,
+          "term": 7
+        },
+        "2": {
+          "batches": 3,
+          "commands": 3,
+          "commit": 79,
+          "id": 2,
+          "isolated": false,
+          "last": 79,
+          "leader": 2,
+          "role": "leader",
+          "syncs": 9,
+          "term": 7
+        }
+      },
+      "time_ms": 5698.863
+    }
+  ],
+  "evidence": {
+    "ack_to_kill_ms": 3.774334,
+    "all_nodes_recovered_from_durable_journals": true,
+    "client_calls_in_flight_at_second_kill": 12,
+    "confirmed_write_after_leader_kill": true,
+    "duplicates_preserved_original_read_and_later_write": true,
+    "independent_history_check": "372 operations: Ok",
+    "independent_journal_audit": [
+      {
+        "commit": 79,
+        "committed_sha256": "1abad62b60d436729c3e29fe8c0af3816e2e62cf9fb1fa3129344debe5086a74",
+        "last": 79,
+        "minority_request_committed_terms": [
+          3
+        ],
+        "node": 0,
+        "state_sha256": "e125774c3300327711c58735ca808cfc5f81c2831dd8b4232ddaceb1bfcb99ba",
+        "term": 7,
+        "vote": 2
+      },
+      {
+        "commit": 79,
+        "committed_sha256": "1abad62b60d436729c3e29fe8c0af3816e2e62cf9fb1fa3129344debe5086a74",
+        "last": 79,
+        "minority_request_committed_terms": [
+          3
+        ],
+        "node": 1,
+        "state_sha256": "e125774c3300327711c58735ca808cfc5f81c2831dd8b4232ddaceb1bfcb99ba",
+        "term": 7,
+        "vote": 2
+      },
+      {
+        "commit": 79,
+        "committed_sha256": "1abad62b60d436729c3e29fe8c0af3816e2e62cf9fb1fa3129344debe5086a74",
+        "last": 79,
+        "minority_request_committed_terms": [
+          3
+        ],
+        "node": 2,
+        "state_sha256": "e125774c3300327711c58735ca808cfc5f81c2831dd8b4232ddaceb1bfcb99ba",
+        "term": 7,
+        "vote": 2
+      }
+    ],
+    "kill_to_observed_successor_ms": 527.380875,
+    "minority_entry_term": 2,
+    "minority_reply": {
+      "error": "retry",
+      "ok": false
+    },
+    "minority_uncommitted_index": 5,
+    "stale_read_control": "Illegal (372 operations)"
+  },
+  "logical_operations": 372
+}

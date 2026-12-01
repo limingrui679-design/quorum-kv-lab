@@ -8,7 +8,7 @@ Pin Twitter's March 2020 cache samples to commit `1c503676d6972d4394a360e0916214
 
 ## Design and controls
 
-Run a fresh three-process cluster on loopback for each cell. All reads and writes go through the replicated log. Randomized elections and current-term commit rules are the same across policies. One client log batch may await commitment at a time. Three policies differ only in the way they form that batch.
+Run a fresh three-process cluster on loopback for each cell. All reads and writes go through the replicated log. Randomized elections and current-term commit rules are the same across policies. The batch worker waits for its current batch to commit or time out before dequeuing the next group. After a timeout, one later durable watermark can commit several entries. Each client's success still requires its applied receipt. Three policies differ in how they form a batch.
 
 * Single commits one operation per log entry.
 * Fixed collects up to 16 operations or waits up to 2 ms from the first request.

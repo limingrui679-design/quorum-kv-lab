@@ -100,6 +100,21 @@ def report(out):
             f"| {p['cluster']:03} {p['window']} | {p['clients']} | {p['throughput_ratio']:.2f} [{p['throughput_min']:.2f}, {p['throughput_max']:.2f}] | {p['higher_throughput_runs']}/3 | {p['p95_ratio']:.2f} [{p['p95_min']:.2f}, {p['p95_max']:.2f}] | {p['lower_p95_runs']}/3 |"
         )
     doc.extend(["", "[All paired comparisons, including single commits](paired.csv)"])
+    all_runs = [item for group in groups.values() for item in group]
+    retried = [run for run in all_runs if run["extra_attempts"]]
+    doc.extend(
+        [
+            "",
+            "## Request retries and durable watermarks",
+            "",
+            f"Clients made {sum(r['extra_attempts'] for r in retried)} extra attempts across {len(retried)} of {len(all_runs)} steady-state runs. Each retry kept its logical request ID and remained inside its measured time interval.",
+        ]
+    )
+    for r in retried:
+        watermarks = r["leader_syncs"] - r["leader_batches"]
+        doc.append(
+            f"\nIn [{r['cell']}](cells/{r['cell']}.json), the leader appended {r['leader_batches']:,} entries and advanced its durable commit watermark {watermarks:,} times. A later watermark can cover an earlier timed-out entry. The ending commit index matched the full log."
+        )
     doc.extend(
         [
             "",

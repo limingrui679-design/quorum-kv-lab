@@ -1,0 +1,42 @@
+{
+  "after": {
+    "batches": 1556,
+    "commands": 1556,
+    "commit": 1557,
+    "id": 2,
+    "isolated": false,
+    "last": 1557,
+    "leader": 2,
+    "role": "leader",
+    "syncs": 3115,
+    "term": 1
+  },
+  "before": {
+    "batches": 56,
+    "commands": 56,
+    "commit": 57,
+    "id": 2,
+    "isolated": false,
+    "last": 57,
+    "leader": 2,
+    "role": "leader",
+    "syncs": 115,
+    "term": 1
+  },
+  "cell": "c012-early-n01-single-r2",
+  "clients": 1,
+  "cluster": 12,
+  "elapsed_ns": 25770094959,
+  "extra_attempts": 0,
+  "history_check": "1556 operations: Ok",
+  "leader_batches": 1500,
+  "leader_commands": 1500,
+  "leader_syncs": 3000,
+  "median_ms": 16.9655415,
+  "p95_ms": 22.5692191,
+  "policy": "single",
+  "repeat": 2,
+  "requests": 1500,
+  "throughput": 58.20700320997991,
+  "window": "early"
+}

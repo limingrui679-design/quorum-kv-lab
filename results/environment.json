@@ -1,0 +1,22 @@
+{
+  "benchmark_type": "closed-loop, single host, fsync before quorum acknowledgement",
+  "go": "go version go1.27.4 darwin/arm64",
+  "go_source_sha256": {
+    "cmd/checkhistory/main.go": "a8ebeb7f9b926489f974bad5446e362d7ad08248df5ec224beeaa82e19268245",
+    "cmd/kvnode/main.go": "0ec0ee86f6d1741362f739d91ee3044abd7f3861dde229f8668e4b5fa749153b",
+    "go.mod": "59ee5579feba2c64bff9bcc77cabc0efa0dff6596656c47f59c2669b7a46d41c",
+    "go.sum": "964be2f289a56a21bd621cfcc71a6c6768904449b73d2a2a7df8717ce43d1bdf",
+    "raft/http.go": "04bb0ec94a311b793291b344b8d880ace558315af98e62a11342bd45f7005173",
+    "raft/node.go": "b29cb7d60b0d7a6317fd991190f992dd7e22a4af146ab73707b89a9cd1b14fa7",
+    "raft/types.go": "b0cc3807bcbea2473fd1b341f22bf3e5ee7674b2275a8ffd99aacd00e61c7c5e",
+    "raft/wal.go": "f4d678da1a61a030735dafe59034e7bf9392b8a9976edaae4146e4fe4cb4105c"
+  },
+  "gomaxprocs_per_replica": 2,
+  "machine": "arm64",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "porcupine_version": "v1.3.1",
+  "processor": "Apple M4",
+  "python": "3.13.5",
+  "replica_processes": 3,
+  "replicas": 3
+}
