@@ -1,0 +1,9 @@
+history,files,operations,expected,actual
+histories,72,112032,linearizable,linearizable
+faults,3,1116,linearizable,linearizable
+trial-1 deliberately corrupted read,1,372,illegal,illegal
+trial-2 deliberately corrupted read,1,372,illegal,illegal
+trial-3 deliberately corrupted read,1,372,illegal,illegal
+acknowledged value,1,2,linearizable,linearizable
+stale read after acknowledgement,1,2,illegal,illegal
+concurrent read before write takes effect,1,2,linearizable,linearizable

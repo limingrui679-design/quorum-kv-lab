@@ -1,4 +1,6 @@
-# Quorum KV Lab
+<h1 align="center">Quorum KV Lab</h1>
+
+<p align="center"><a href="https://limingrui679-design.github.io/quorum-kv-lab/"><strong>Open the results explorer</strong></a> · <a href="comparisons/README.md">Reference comparison</a> · <a href=".github/workflows/verify.yml">Verification</a></p>
 
 A three-process key-value store for studying a practical durability question. A client receives a successful write and the leader immediately exits. What does the newly elected leader return?
 
