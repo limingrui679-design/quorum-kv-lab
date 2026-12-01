@@ -1,0 +1,39 @@
+[
+  {
+    "cluster": 12,
+    "url": "https://raw.githubusercontent.com/twitter/cache-trace/1c503676d6972d4394a360e09162149a6c00f516/samples/2020Mar/cluster012",
+    "prefix_bytes": 1048576,
+    "prefix_sha256": "96083b7b3397364403f2da13d259b2f406c484452396be3d19a0db2725b533af",
+    "scanned_records": 1500,
+    "operations_scanned": {
+      "get": 287,
+      "set": 1213
+    },
+    "selected_requests": 1500,
+    "distinct_keys": 1500,
+    "top_one_percent_key_share": 0.01,
+    "source_first_second": 0,
+    "source_last_second": 1,
+    "derived_sha256": "ae31b13ac6666b7793a653485afd27d1a77bef34a9982b982d032a9cf85018ca"
+  },
+  {
+    "cluster": 17,
+    "url": "https://raw.githubusercontent.com/twitter/cache-trace/1c503676d6972d4394a360e09162149a6c00f516/samples/2020Mar/cluster017",
+    "prefix_bytes": 1048576,
+    "prefix_sha256": "4b182f0dc79ccdb7009f9ba3a5a23a1e5a79d32ccea6b78078287f4513e15832",
+    "scanned_records": 1505,
+    "operations_scanned": {
+      "add": 1,
+      "cas": 4,
+      "get": 1495,
+      "gets": 4,
+      "set": 1
+    },
+    "selected_requests": 1500,
+    "distinct_keys": 1084,
+    "top_one_percent_key_share": 0.07933333333333334,
+    "source_first_second": 0,
+    "source_last_second": 2,
+    "derived_sha256": "6515dacf7b88becd2b4392e665a150ad919c3788053f52def58a371844885375"
+  }
+]

@@ -1,0 +1,21 @@
+# Quorum commit experiment
+
+With three locally running processes, how does commit batching affect tail latency and throughput under two public cache workloads? All policies acknowledge a new command only after its entry reaches stable storage on at least two nodes and the leader applies it.
+
+## Data and workload
+
+Pin Twitter's March 2020 cache samples to commit `1c503676d6972d4394a360e09162149a6c00f516`. Use cluster 012 from the publisher's write-heavy group and cluster 017 from its low-miss group. Retain the first 1,500 get, gets, set or delete operations in source order from each cluster. Map gets to a register read and use deterministic version values for set. Preserve the operation mix and key repetitions. Report the original and retained counts and the truncated time window. The replay models a persistent register. TTLs, payload sizes and original timing do not enter its performance measurements.
+
+## Design and controls
+
+Run a fresh three-process cluster on loopback for each cell. All reads and writes go through the replicated log. Randomized elections and current-term commit rules are the same across policies. One client log batch may await commitment at a time. Three policies differ only in the way they form that batch.
+
+* Single commits one operation per log entry.
+* Fixed collects up to 16 operations or waits up to 2 ms from the first request.
+* Queue-adaptive drains requests already waiting, up to 32 per entry, without adding a coalescing timer.
+
+Use 1, 8 and 32 concurrent clients, 3 independently ordered repeats, and the same two trace slices in every cell. Rotate the policy order by repeat. Warm up with separate keys before collecting measurements. Include successful applications and all client retries in elapsed time. Measure throughput, median and p95 end-to-end time, batch size, and leader disk syncs per operation. Publish the raw intervals, the host description and the deterministic ordering. Results represent one host with a shared filesystem.
+
+## Correctness experiments
+
+Use an independent per-key register specification with Porcupine to check completed operations, including all measured workloads. Audit real process exits after an acknowledgement, a minority unable to confirm a write, divergent uncommitted suffix repair, request retries and a restart of all three nodes. If a timed-out operation is allowed to commit, include its subsequent retry within the original invocation interval or distinctly label its outcome. A negative-control history injects a stale acknowledged read and must fail the same checker.
