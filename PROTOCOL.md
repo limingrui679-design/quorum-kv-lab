@@ -16,7 +16,7 @@ Run a fresh three-process cluster on loopback for each cell. All reads and write
 
 Use 1, 8 and 32 concurrent clients, 3 independently ordered repeats, and the same two trace slices in every cell. Rotate the policy order by repeat. Warm up with separate keys before collecting measurements. Include successful applications and all client retries in elapsed time. Measure throughput, median and p95 end-to-end time, batch size, and leader disk syncs per operation. Publish the raw intervals, the host description and the deterministic ordering. Results represent one host with a shared filesystem.
 
-## Correctness experiments
+## Temporal replication
 
 Before timing any workload, add a temporal replication. Take the first 1,500
 eligible complete records from the last MiB of each source file and repeat all
@@ -25,5 +25,7 @@ time ranges. For every replay, prefill the 32 most frequent measured keys with
 synthetic values through the normal API, then warm up with disjoint keys. Include
 these operations in the correctness history and exclude them from measured time.
 Source row numbers in the late slice count from its first full record.
+
+## Correctness experiments
 
 Use an independent per-key register specification with Porcupine to check completed operations, including all measured workloads. Audit real process exits after an acknowledgement, a minority unable to confirm a write, divergent uncommitted suffix repair, request retries and a restart of all three nodes. If a timed-out operation is allowed to commit, include its subsequent retry within the original invocation interval or distinctly label its outcome. A negative-control history injects a stale acknowledged read and must fail the same checker.

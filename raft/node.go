@@ -92,17 +92,17 @@ func (n *Node) broadcast() {
 }
 
 func (n *Node) persist(f frame) bool {
-	err := n.wal.persist(f)
-	if err == nil {
-		err = n.h.apply(f)
+	if err := n.h.validate(f); err != nil {
+		return false
 	}
-	if err != nil {
+	if err := n.wal.persist(f); err != nil {
 		n.failure = err
 		n.role = "failed"
 		n.leader = -1
 		n.signal()
 		return false
 	}
+	n.h.install(f)
 	return true
 }
 

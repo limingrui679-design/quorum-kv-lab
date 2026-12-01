@@ -1,6 +1,6 @@
 # Workload attribution
 
-The two CSV files are derived from Twitter's March 2020 anonymized cache samples.
+The four CSV files are derived from Twitter's March 2020 anonymized cache samples.
 The original authors are Juncheng Yang, Yao Yue and K. V. Rashmi. The publisher
 provides the traces and documentation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 The same license applies to the derived workload files. Keys are rehashed, reads

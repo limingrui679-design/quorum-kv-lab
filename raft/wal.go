@@ -25,14 +25,13 @@ type hardState struct {
 	log                []Entry
 }
 
-func (s *hardState) apply(f frame) error {
+func (s *hardState) validate(f frame) error {
 	switch f.Kind {
 	case "term":
 		if f.Term < s.term || f.Term == s.term && s.vote != -1 && f.Vote != s.vote ||
 			f.Vote < -1 || f.Vote > 2 {
 			return fmt.Errorf("inconsistent vote in term %d", f.Term)
 		}
-		s.term, s.vote = f.Term, f.Vote
 	case "entries":
 		if f.From < 1 || f.From <= s.commit || f.From > len(s.log) || len(f.Entries) == 0 {
 			return fmt.Errorf("invalid suffix at %d", f.From)
@@ -44,15 +43,32 @@ func (s *hardState) apply(f frame) error {
 			}
 			lastTerm = e.Term
 		}
-		s.log = append(s.log[:f.From], f.Entries...)
 	case "commit":
 		if f.Commit < s.commit || f.Commit >= len(s.log) {
 			return fmt.Errorf("invalid commit index %d", f.Commit)
 		}
-		s.commit = f.Commit
 	default:
 		return fmt.Errorf("unrecognised journal frame %q", f.Kind)
 	}
+	return nil
+}
+
+func (s *hardState) install(f frame) {
+	switch f.Kind {
+	case "term":
+		s.term, s.vote = f.Term, f.Vote
+	case "entries":
+		s.log = append(s.log[:f.From], f.Entries...)
+	case "commit":
+		s.commit = f.Commit
+	}
+}
+
+func (s *hardState) apply(f frame) error {
+	if err := s.validate(f); err != nil {
+		return err
+	}
+	s.install(f)
 	return nil
 }
 
