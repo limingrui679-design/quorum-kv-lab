@@ -1,9 +1,11 @@
 [
   {
     "cluster": 12,
+    "window": "early",
     "url": "https://raw.githubusercontent.com/twitter/cache-trace/1c503676d6972d4394a360e09162149a6c00f516/samples/2020Mar/cluster012",
-    "prefix_bytes": 1048576,
-    "prefix_sha256": "96083b7b3397364403f2da13d259b2f406c484452396be3d19a0db2725b533af",
+    "offset_bytes": 0,
+    "range_bytes": 1048576,
+    "range_sha256": "96083b7b3397364403f2da13d259b2f406c484452396be3d19a0db2725b533af",
     "scanned_records": 1500,
     "operations_scanned": {
       "get": 287,
@@ -17,10 +19,31 @@
     "derived_sha256": "ae31b13ac6666b7793a653485afd27d1a77bef34a9982b982d032a9cf85018ca"
   },
   {
+    "cluster": 12,
+    "window": "late",
+    "url": "https://raw.githubusercontent.com/twitter/cache-trace/1c503676d6972d4394a360e09162149a6c00f516/samples/2020Mar/cluster012",
+    "offset_bytes": 65441408,
+    "range_bytes": 1048576,
+    "range_sha256": "4ec0aea6d108ca7d73c1274e31bddb08df2092d5d058367f27117beebdf5bd40",
+    "scanned_records": 1500,
+    "operations_scanned": {
+      "get": 297,
+      "set": 1203
+    },
+    "selected_requests": 1500,
+    "distinct_keys": 1499,
+    "top_one_percent_key_share": 0.010666666666666666,
+    "source_first_second": 208,
+    "source_last_second": 208,
+    "derived_sha256": "bb875dd8308a3bcbd3d14b7ccd4337f32bac1a37473671fe4c96047529df0a2f"
+  },
+  {
     "cluster": 17,
+    "window": "early",
     "url": "https://raw.githubusercontent.com/twitter/cache-trace/1c503676d6972d4394a360e09162149a6c00f516/samples/2020Mar/cluster017",
-    "prefix_bytes": 1048576,
-    "prefix_sha256": "4b182f0dc79ccdb7009f9ba3a5a23a1e5a79d32ccea6b78078287f4513e15832",
+    "offset_bytes": 0,
+    "range_bytes": 1048576,
+    "range_sha256": "4b182f0dc79ccdb7009f9ba3a5a23a1e5a79d32ccea6b78078287f4513e15832",
     "scanned_records": 1505,
     "operations_scanned": {
       "add": 1,
@@ -35,5 +58,27 @@
     "source_first_second": 0,
     "source_last_second": 2,
     "derived_sha256": "6515dacf7b88becd2b4392e665a150ad919c3788053f52def58a371844885375"
+  },
+  {
+    "cluster": 17,
+    "window": "late",
+    "url": "https://raw.githubusercontent.com/twitter/cache-trace/1c503676d6972d4394a360e09162149a6c00f516/samples/2020Mar/cluster017",
+    "offset_bytes": 36420421,
+    "range_bytes": 1048576,
+    "range_sha256": "81e86f11506a4f98dd3b58dba91e3fa624770c00e0061d689e8b19d735e77494",
+    "scanned_records": 1502,
+    "operations_scanned": {
+      "add": 1,
+      "cas": 1,
+      "get": 1495,
+      "gets": 1,
+      "set": 4
+    },
+    "selected_requests": 1500,
+    "distinct_keys": 1113,
+    "top_one_percent_key_share": 0.08266666666666667,
+    "source_first_second": 1346,
+    "source_last_second": 1348,
+    "derived_sha256": "97874a36a6eabbcc916dce18a1aab9c5aac57513b66b3cd4aabb307b7f5c6846"
   }
 ]

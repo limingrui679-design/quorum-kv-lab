@@ -18,4 +18,12 @@ Use 1, 8 and 32 concurrent clients, 3 independently ordered repeats, and the sam
 
 ## Correctness experiments
 
+Before timing any workload, add a temporal replication. Take the first 1,500
+eligible complete records from the last MiB of each source file and repeat all
+three policies at 32 clients three times. The first and last slices have distinct
+time ranges. For every replay, prefill the 32 most frequent measured keys with
+synthetic values through the normal API, then warm up with disjoint keys. Include
+these operations in the correctness history and exclude them from measured time.
+Source row numbers in the late slice count from its first full record.
+
 Use an independent per-key register specification with Porcupine to check completed operations, including all measured workloads. Audit real process exits after an acknowledgement, a minority unable to confirm a write, divergent uncommitted suffix repair, request retries and a restart of all three nodes. If a timed-out operation is allowed to commit, include its subsequent retry within the original invocation interval or distinctly label its outcome. A negative-control history injects a stale acknowledged read and must fail the same checker.
