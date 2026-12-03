@@ -142,3 +142,43 @@ func TestTraceBatchesWithInjectedRetries(t *testing.T) {
 		})
 	}
 }
+
+func TestRetryAfterTimeoutUsesOriginalLogEntry(t *testing.T) {
+	n, _ := retryLeader(t)
+	defer n.wal.file.Close()
+	cmd := Command{ID: "pending-write", Op: "put", Key: "k", Value: "first"}
+	first := submission{cmd: cmd, done: make(chan Reply, 1)}
+	n.commitGroup([]submission{first}) // Neither follower has acknowledged the entry.
+	if reply := <-first.done; reply.Error != "retry" {
+		t.Fatalf("uncommitted command replied %+v", reply)
+	}
+	index := len(n.h.log) - 1
+	if n.h.commit >= index || n.pendingIndex[cmd.ID] != index {
+		t.Fatal("missing pending command after timeout")
+	}
+	conflict := cmd
+	conflict.Value = "other"
+	replies := submitBatch(t, n, []Command{cmd, conflict})
+	if !replies[0].OK || replies[1].Error != "request id reused" ||
+		len(n.h.log)-1 != index || n.h.commit != index || len(n.pendingIndex) != 0 {
+		t.Fatalf("retries must resolve at their original index: %+v", replies)
+	}
+}
+
+func TestInheritedRetryWaitsForNewTermCommit(t *testing.T) {
+	n, _ := retryLeader(t)
+	defer n.wal.file.Close()
+	cmd := Command{ID: "earlier-term", Op: "put", Key: "k", Value: "durable"}
+	if !n.localAppend([]Entry{{Term: 1, Commands: []Command{cmd}}}) || !n.follow(2, -1) {
+		t.Fatal("could not prepare inherited suffix")
+	}
+	n.becomeLeader()
+	last := len(n.h.log) - 1
+	if n.pendingIndex[cmd.ID] != last-1 {
+		t.Fatal("election did not recover pending request")
+	}
+	replies := submitBatch(t, n, []Command{cmd})
+	if !replies[0].OK || n.h.commit != last || len(n.h.log)-1 != last || len(n.pendingIndex) != 0 {
+		t.Fatalf("inherited retry should commit through the current-term barrier: %+v", replies)
+	}
+}

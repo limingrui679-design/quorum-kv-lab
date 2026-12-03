@@ -26,6 +26,7 @@ type Node struct {
 	applied           int
 	values            map[string]string
 	receipts          map[string]receipt
+	pendingIndex      map[string]int // first uncommitted entry for an ID in the current leader's log
 	role              string
 	leader            int
 	isolated          bool
@@ -114,6 +115,7 @@ func (n *Node) follow(term, leader int) bool {
 		return false
 	}
 	n.role = "follower"
+	n.pendingIndex = nil
 	n.leader = leader
 	n.resetTimer()
 	n.signal()
@@ -124,6 +126,7 @@ func (n *Node) applyCommitted() {
 	for n.applied < n.h.commit {
 		n.applied++
 		for _, cmd := range n.h.log[n.applied].Commands {
+			delete(n.pendingIndex, cmd.ID)
 			if _, exists := n.receipts[cmd.ID]; exists {
 				continue
 			}
@@ -160,6 +163,14 @@ func (n *Node) localAppend(entries []Entry) bool {
 func (n *Node) becomeLeader() {
 	n.role = "leader"
 	n.leader = n.id
+	n.pendingIndex = make(map[string]int)
+	for i := n.h.commit + 1; i < len(n.h.log); i++ {
+		for _, cmd := range n.h.log[i].Commands {
+			if _, exists := n.pendingIndex[cmd.ID]; !exists {
+				n.pendingIndex[cmd.ID] = i
+			}
+		}
+	}
 	first := len(n.h.log)
 	for i := range n.peers {
 		n.next[i] = first
@@ -442,9 +453,14 @@ func (n *Node) commitGroup(group []submission) {
 	term := n.h.term
 	commands := make([]Command, 0, len(group))
 	pending := make(map[string]struct{}, len(group))
+	waitFor := n.h.commit
 	for _, s := range group {
 		id := s.cmd.ID
 		if _, applied := n.receipts[id]; applied {
+			continue
+		}
+		if index, exists := n.pendingIndex[id]; exists {
+			waitFor = max(waitFor, index)
 			continue
 		}
 		if _, queued := pending[id]; queued {
@@ -459,13 +475,19 @@ func (n *Node) commitGroup(group []submission) {
 			return
 		}
 		idx := len(n.h.log) - 1
+		for _, cmd := range commands {
+			n.pendingIndex[cmd.ID] = idx
+		}
+		waitFor = idx
 		n.match[n.id] = idx
 		n.batches++
 		n.commands += uint64(len(commands))
+	}
+	if waitFor > n.h.commit {
 		n.broadcast()
 		timer := time.NewTimer(1100 * time.Millisecond)
 		defer timer.Stop()
-		for n.h.commit < idx && n.role == "leader" && n.h.term == term && n.failure == nil {
+		for n.h.commit < waitFor && n.role == "leader" && n.h.term == term && n.failure == nil {
 			change := n.changed
 			n.mu.Unlock()
 			timedOut := false

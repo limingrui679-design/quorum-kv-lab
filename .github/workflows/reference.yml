@@ -15,3 +15,9 @@ jobs:
         with:
           go-version: '1.26.x'
       - run: python -m comparisons.check
+      - name: Check the recorded cross-batch retry trial
+        run: |
+          go build -o "$RUNNER_TEMP/checkhistory" ./cmd/checkhistory
+          "$RUNNER_TEMP/checkhistory" comparisons/retry-recovery/fault-history.jsonl.gz
+          if "$RUNNER_TEMP/checkhistory" comparisons/retry-recovery/negative-control.jsonl.gz 2> "$RUNNER_TEMP/control.log"; then exit 1; fi
+          grep -F 'Illegal (372 operations)' "$RUNNER_TEMP/control.log"
