@@ -10,6 +10,12 @@ Each node has its own on-disk journal. The Go implementation handles randomized 
 
 On the write-heavy trace, waiting briefly to fill a batch was valuable at eight clients. Fixed batching completed **441 requests/s** with **23.0 ms p95** latency. Draining the queue immediately completed **189 requests/s** with **48.0 ms p95**. At 32 clients, the same two policies reached **755 and 770 requests/s** respectively, compared with **51 requests/s** for individual commits. On the read-heavy trace at 32 clients, fixed batching led at **771 versus 746 requests/s**. These are medians of three fresh clusters per setting from the early trace windows. The paired results and later windows are in the [full comparison](results/REPORT.md).
 
+## What happens when two requests share an ID?
+
+A leader now appends the first command for each request ID in a batch and resolves each caller from its durable receipt. A regression test submits six commands, including a repeated read after another write and a conflicting reuse of its ID. Three distinct commands reach the journal. Reopening the leader restores both the original read reply and the final written value.
+
+A second test replays 128 operations from four public Twitter cache-trace slices. It injects 32 same-batch retries and checks all 160 replies against the committed receipts. The measured retry frequency is imposed by this test. Run `go test -race ./raft -run 'TestRetriesWithinABatchSurviveRestart|TestTraceBatchesWithInjectedRetries'`. [Trace provenance](data/NOTICE.md) · [Durable replay tests](raft/batch_retry_test.go)
+
 ## How to use it
 
 Use Go 1.23 or newer and Python 3.10 or newer on macOS or Linux. The following command builds both executables and independently checks the committed benchmark files using Porcupine.
