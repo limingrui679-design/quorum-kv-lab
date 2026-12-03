@@ -11,6 +11,7 @@ import subprocess
 from pathlib import Path
 
 from cluster import ROOT, Cluster, check_history, read_trace, save_history, write_json
+from source_archive import archive_source
 
 POLICIES = ("single", "fixed", "adaptive")
 
@@ -158,6 +159,7 @@ def main():
             p.error(
                 "the running environment or Go implementation differs from the saved experiment"
             )
+    archive_source(a.out / "go-source.zip", env["go_source_sha256"], lambda name: (ROOT / name).read_bytes())
     write_json(env_file, env)
     write_json(order_file, ordered)
     for i, cell in enumerate(cells, 1):

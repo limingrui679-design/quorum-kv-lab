@@ -12,6 +12,7 @@ from pathlib import Path
 
 from cluster import ROOT
 from journal_audit import inspect
+from source_archive import verify_source
 
 
 def required(test, label):
@@ -30,11 +31,7 @@ def near(value, expected, label):
 
 def audit(out):
     environment = json.loads((out / "environment.json").read_text())
-    for relative, digest in environment["go_source_sha256"].items():
-        required(
-            hashlib.sha256((ROOT / relative).read_bytes()).hexdigest() == digest,
-            "Go source changed since the registered experiment: " + relative,
-        )
+    verify_source(out / "go-source.zip", environment["go_source_sha256"], ROOT)
     sources = json.loads((ROOT / "data/sources.json").read_text())
     required(len(sources) == 4, "four source windows")
     windows = {}

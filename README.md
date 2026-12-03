@@ -16,6 +16,8 @@ A leader now appends the first command for each request ID in a batch and resolv
 
 A second test replays 128 operations from four public Twitter cache-trace slices. It injects 32 same-batch retries and checks all 160 replies against the committed receipts. The measured retry frequency is imposed by this test. Run `go test -race ./raft -run 'TestRetriesWithinABatchSurviveRestart|TestTraceBatchesWithInjectedRetries'`. [Trace provenance](data/NOTICE.md) · [Durable replay tests](raft/batch_retry_test.go)
 
+The published timing histories retain their [registered Go source](results/go-source.zip). The audit verifies all eight files against the original [SHA-256 manifest](results/environment.json). New runs save the exact source they evaluated alongside their results.
+
 ## How to use it
 
 Use Go 1.23 or newer and Python 3.10 or newer on macOS or Linux. The following command builds both executables and independently checks the committed benchmark files using Porcupine.
