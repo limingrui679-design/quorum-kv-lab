@@ -18,6 +18,8 @@ A second test replays 128 operations from four public Twitter cache-trace slices
 
 The published timing histories retain their [registered Go source](results/go-source.zip). The audit verifies all eight files against the original [SHA-256 manifest](results/environment.json). New runs save the exact source they evaluated alongside their results.
 
+A retry after a batch times out now waits for the first pending entry bearing its request ID. A newly elected leader rebuilds that lookup from its uncommitted suffix. Receipts become visible after majority commitment. The three-replica fault demo sends the same write twice to an isolated leader and checks that the second timeout adds zero log entries. Separate tests exercise conflicting payloads and a pending entry inherited from an earlier term. [Fault demo](tools/faults.py) · [Retry tests](raft/batch_retry_test.go)
+
 ## How to use it
 
 Use Go 1.23 or newer and Python 3.10 or newer on macOS or Linux. The following command builds both executables and independently checks the committed benchmark files using Porcupine.

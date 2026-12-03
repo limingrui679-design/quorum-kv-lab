@@ -1,5 +1,7 @@
 # Reference comparison
 
+The [cross-batch retry trial](retry-recovery/faults.json) recorded zero additional log entries on the second isolated request. Porcupine accepted [372 logical operations](retry-recovery/fault-history.jsonl.gz) and rejected the [stale-read control](retry-recovery/negative-control.jsonl.gz). All three restarted replicas had the same committed-prefix and state digests.
+
 A Porcupine register specification evaluates the same invocation/response histories emitted by the three Go nodes. The comparison also tests whether the checker accepts a legal concurrent read and rejects a stale read that follows an acknowledged write.
 
 [Measured comparison](results.csv) · [Implementation](benchmark.py)

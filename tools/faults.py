@@ -90,11 +90,17 @@ def run(out):
         evidence["minority_uncommitted_index"] = minority_after["last"]
         evidence["minority_entry_term"] = minority_after["term"]
         evidence["minority_reply"] = ack
+        second_attempt = c.send(isolated, "/op", candidate)
+        after_retry = c.send(isolated, "/status")
+        assert second_attempt.get("error") == "retry"
+        assert after_retry["last"] == minority_after["last"]
+        assert after_retry["commit"] == minority_before["commit"]
+        evidence["extra_log_entries_on_isolated_retry"] = after_retry["last"] - minority_after["last"]
         event("majority committed while isolated leader had a conflicting suffix")
         c.isolate(isolated, False)
         read("before-resend", "fork", None)
         r = c.invoke(candidate, call=initial)
-        r["attempts"] += 1
+        r["attempts"] += 2
         history.append(r)
         read("once-retried", "fork", "retried")
         # A repeated old request must leave a newer value intact.
