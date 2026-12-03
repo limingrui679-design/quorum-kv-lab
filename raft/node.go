@@ -441,10 +441,17 @@ func (n *Node) commitGroup(group []submission) {
 	}
 	term := n.h.term
 	commands := make([]Command, 0, len(group))
+	pending := make(map[string]struct{}, len(group))
 	for _, s := range group {
-		if _, seen := n.receipts[s.cmd.ID]; !seen {
-			commands = append(commands, s.cmd)
+		id := s.cmd.ID
+		if _, applied := n.receipts[id]; applied {
+			continue
 		}
+		if _, queued := pending[id]; queued {
+			continue
+		}
+		pending[id] = struct{}{}
+		commands = append(commands, s.cmd)
 	}
 	if len(commands) > 0 {
 		if !n.localAppend([]Entry{{Term: term, Commands: commands}}) {
