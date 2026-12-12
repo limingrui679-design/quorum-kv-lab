@@ -1,14 +1,12 @@
-<h1 align="center">Quorum KV Lab</h1>
+# Quorum KV Lab
 
-<p align="center"><a href="https://limingrui679-design.github.io/quorum-kv-lab/"><strong>Open the results explorer</strong></a> · <a href="comparisons/README.md">Reference comparison</a> · <a href=".github/workflows/verify.yml">Verification</a></p>
+A three-process Go key-value store records each confirmed write in replicated journals. Explore how its batching choices affect latency, then inspect the three replicas as the leader exits, a partition heals and the cluster restarts.
 
-A three-process key-value store for studying a practical durability question. A client receives a successful write and the leader immediately exits. What does the newly elected leader return?
+[**Explore throughput and replay the faults →**](https://limingrui679-design.github.io/quorum-kv-lab/) · [Replication implementation](raft/) · [Experiment design](PROTOCOL.md)
 
-Each node has its own on-disk journal. The Go implementation handles randomized elections, one durable vote per term, matching log prefixes, majority replication, current-term commitment and replay after restart. Reads travel through the same log as writes. A repeated request ID returns its original result, including the value observed by an earlier read.
+![Commit throughput and tail latency across client concurrency levels on the Twitter trace replay](results/performance.png)
 
-[Measured performance and fault timelines](results/REPORT.md) · [Experiment design](PROTOCOL.md) · [Client histories](results/histories/) · [Verification criteria](REVIEW.md)
-
-On the write-heavy trace, waiting briefly to fill a batch was valuable at eight clients. Fixed batching completed **441 requests/s** with **23.0 ms p95** latency. Draining the queue immediately completed **189 requests/s** with **48.0 ms p95**. At 32 clients, the same two policies reached **755 and 770 requests/s** respectively, compared with **51 requests/s** for individual commits. On the read-heavy trace at 32 clients, fixed batching led at **771 versus 746 requests/s**. These are medians of three fresh clusters per setting from the early trace windows. The paired results and later windows are in the [full comparison](results/REPORT.md).
+At **eight clients** on the early write-heavy trace, fixed batching reached **441 requests/s**, compared with **189 requests/s** for queue-draining batching. At **32 clients**, the throughput leader depended on the trace. Selecting by early median throughput and carrying that policy forward yielded **759 requests/s** on the later cluster-012 trace with queue-draining batching and **764 requests/s** on cluster 017 with fixed batching. Both choices retained first place on their later slice. The experiment covers two trace pairs and three repetitions per policy and setting. [Paired-window analysis](comparisons/window_transfer.py) · [Full measurements](results/REPORT.md)
 
 ## What happens when two requests share an ID?
 

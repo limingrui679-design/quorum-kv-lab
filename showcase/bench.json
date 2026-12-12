@@ -1,0 +1,408 @@
+{
+  "scenarios": {
+    "012/early/1": [
+      {
+        "policy": "adaptive",
+        "throughput": 57.07775669975498,
+        "low": 54.16718433251668,
+        "high": 59.0240789598164,
+        "p95": 22.66159585
+      },
+      {
+        "policy": "fixed",
+        "throughput": 54.72640125388337,
+        "low": 54.23741585398265,
+        "high": 55.63313441613401,
+        "p95": 23.07520565
+      },
+      {
+        "policy": "single",
+        "throughput": 57.18171865573728,
+        "low": 54.13220177208177,
+        "high": 58.20700320997991,
+        "p95": 22.76963925
+      }
+    ],
+    "012/early/8": [
+      {
+        "policy": "adaptive",
+        "throughput": 188.54445971061003,
+        "low": 186.20357217587951,
+        "high": 195.07954124444817,
+        "p95": 47.986233
+      },
+      {
+        "policy": "fixed",
+        "throughput": 441.0374087691958,
+        "low": 436.68194834950833,
+        "high": 456.3751327065866,
+        "p95": 22.9790024
+      },
+      {
+        "policy": "single",
+        "throughput": 48.99757581256561,
+        "low": 47.530644957541014,
+        "high": 52.380746697058605,
+        "p95": 179.0476923
+      }
+    ],
+    "012/early/32": [
+      {
+        "policy": "adaptive",
+        "throughput": 769.8334931910545,
+        "low": 667.0911219232993,
+        "high": 792.7857377329942,
+        "p95": 48.32993509999999
+      },
+      {
+        "policy": "fixed",
+        "throughput": 755.3195741382355,
+        "low": 736.7081125848457,
+        "high": 831.5562671001438,
+        "p95": 48.6594604
+      },
+      {
+        "policy": "single",
+        "throughput": 51.1730238743649,
+        "low": 48.595413293808676,
+        "high": 53.381886175458945,
+        "p95": 691.1455514500001
+      }
+    ],
+    "012/late/32": [
+      {
+        "policy": "adaptive",
+        "throughput": 759.0278614444351,
+        "low": 736.6400503769077,
+        "high": 774.8589108354514,
+        "p95": 47.96119169999999
+      },
+      {
+        "policy": "fixed",
+        "throughput": 746.0592683160504,
+        "low": 731.1879806446216,
+        "high": 780.2397691166907,
+        "p95": 48.7620125
+      },
+      {
+        "policy": "single",
+        "throughput": 51.01051432179714,
+        "low": 49.461362600697335,
+        "high": 51.9065145269396,
+        "p95": 690.61909585
+      }
+    ],
+    "017/early/1": [
+      {
+        "policy": "adaptive",
+        "throughput": 54.4469958155442,
+        "low": 54.28394673082188,
+        "high": 54.695619547059636,
+        "p95": 22.7776458
+      },
+      {
+        "policy": "fixed",
+        "throughput": 56.76971261598347,
+        "low": 54.606601693572706,
+        "high": 59.52931578708878,
+        "p95": 22.859675
+      },
+      {
+        "policy": "single",
+        "throughput": 55.02190245408093,
+        "low": 54.60354021895751,
+        "high": 58.33798143825652,
+        "p95": 22.96621635
+      }
+    ],
+    "017/early/8": [
+      {
+        "policy": "adaptive",
+        "throughput": 187.1141462587968,
+        "low": 170.88843377063475,
+        "high": 194.31088180124115,
+        "p95": 48.77510624999999
+      },
+      {
+        "policy": "fixed",
+        "throughput": 433.3776955596085,
+        "low": 394.4788822945382,
+        "high": 437.66648731055113,
+        "p95": 23.4553402
+      },
+      {
+        "policy": "single",
+        "throughput": 47.46393541482672,
+        "low": 45.31384550561946,
+        "high": 50.26262956946728,
+        "p95": 189.04245595
+      }
+    ],
+    "017/early/32": [
+      {
+        "policy": "adaptive",
+        "throughput": 745.631268850155,
+        "low": 736.9839575562723,
+        "high": 775.7430160860849,
+        "p95": 48.32324165
+      },
+      {
+        "policy": "fixed",
+        "throughput": 771.056178699799,
+        "low": 763.2525447475886,
+        "high": 798.914523571622,
+        "p95": 47.42578095
+      },
+      {
+        "policy": "single",
+        "throughput": 49.503354297783865,
+        "low": 48.474802547182826,
+        "high": 50.184134371231565,
+        "p95": 697.60487915
+      }
+    ],
+    "017/late/32": [
+      {
+        "policy": "adaptive",
+        "throughput": 762.1352091392604,
+        "low": 752.3171839463788,
+        "high": 764.7323293459978,
+        "p95": 47.334134799999994
+      },
+      {
+        "policy": "fixed",
+        "throughput": 763.8860154750575,
+        "low": 734.5867178396098,
+        "high": 806.3652680906721,
+        "p95": 47.90512915
+      },
+      {
+        "policy": "single",
+        "throughput": 49.547203043263046,
+        "low": 36.461129040283346,
+        "high": 52.054764892116694,
+        "p95": 690.0318270500001
+      }
+    ]
+  },
+  "transfer": [
+    {
+      "cluster": 12,
+      "early_policy": "adaptive",
+      "late_best": "adaptive",
+      "late_requests_s": 759.0278614444351,
+      "hindsight_requests_s": 759.0278614444351,
+      "regret_pct": 0.0,
+      "p95_delta_ms": 0.0
+    },
+    {
+      "cluster": 17,
+      "early_policy": "fixed",
+      "late_best": "fixed",
+      "late_requests_s": 763.8860154750575,
+      "hindsight_requests_s": 763.8860154750575,
+      "regret_pct": 0.0,
+      "p95_delta_ms": 0.0
+    }
+  ],
+  "events": [
+    {
+      "time_ms": 1575.986,
+      "event": "first leader elected",
+      "members": {
+        "0": {
+          "role": "leader",
+          "term": 1,
+          "commit": 1,
+          "isolated": false
+        },
+        "1": {
+          "role": "follower",
+          "term": 1,
+          "commit": 1,
+          "isolated": false
+        },
+        "2": {
+          "role": "follower",
+          "term": 1,
+          "commit": 1,
+          "isolated": false
+        }
+      }
+    },
+    {
+      "time_ms": 1615.371,
+      "event": "acknowledged writer killed",
+      "members": {
+        "1": {
+          "role": "follower",
+          "term": 1,
+          "commit": 2,
+          "isolated": false
+        },
+        "2": {
+          "role": "follower",
+          "term": 1,
+          "commit": 2,
+          "isolated": false
+        }
+      }
+    },
+    {
+      "time_ms": 2251.857,
+      "event": "successor returned the confirmed write",
+      "members": {
+        "1": {
+          "role": "leader",
+          "term": 2,
+          "commit": 4,
+          "isolated": false
+        },
+        "2": {
+          "role": "follower",
+          "term": 2,
+          "commit": 4,
+          "isolated": false
+        }
+      }
+    },
+    {
+      "time_ms": 2335.761,
+      "event": "restarted node caught up",
+      "members": {
+        "0": {
+          "role": "follower",
+          "term": 2,
+          "commit": 4,
+          "isolated": false
+        },
+        "1": {
+          "role": "leader",
+          "term": 2,
+          "commit": 4,
+          "isolated": false
+        },
+        "2": {
+          "role": "follower",
+          "term": 2,
+          "commit": 4,
+          "isolated": false
+        }
+      }
+    },
+    {
+      "time_ms": 4547.401,
+      "event": "majority committed while isolated leader had a conflicting suffix",
+      "members": {
+        "0": {
+          "role": "leader",
+          "term": 3,
+          "commit": 7,
+          "isolated": false
+        },
+        "1": {
+          "role": "leader",
+          "term": 2,
+          "commit": 4,
+          "isolated": true
+        },
+        "2": {
+          "role": "follower",
+          "term": 3,
+          "commit": 7,
+          "isolated": false
+        }
+      }
+    },
+    {
+      "time_ms": 4656.779,
+      "event": "partition healed and duplicate commands preserved the original responses",
+      "members": {
+        "0": {
+          "role": "leader",
+          "term": 3,
+          "commit": 12,
+          "isolated": false
+        },
+        "1": {
+          "role": "follower",
+          "term": 3,
+          "commit": 12,
+          "isolated": false
+        },
+        "2": {
+          "role": "follower",
+          "term": 3,
+          "commit": 12,
+          "isolated": false
+        }
+      }
+    },
+    {
+      "time_ms": 6597.936,
+      "event": "completed 360 contended client operations across a second leader exit",
+      "members": {
+        "1": {
+          "role": "leader",
+          "term": 4,
+          "commit": 76,
+          "isolated": false
+        },
+        "2": {
+          "role": "follower",
+          "term": 4,
+          "commit": 76,
+          "isolated": false
+        }
+      }
+    },
+    {
+      "time_ms": 7325.234,
+      "event": "all three nodes restarted from their own journals",
+      "members": {
+        "0": {
+          "role": "follower",
+          "term": 5,
+          "commit": 80,
+          "isolated": false
+        },
+        "1": {
+          "role": "leader",
+          "term": 5,
+          "commit": 80,
+          "isolated": false
+        },
+        "2": {
+          "role": "follower",
+          "term": 5,
+          "commit": 80,
+          "isolated": false
+        }
+      }
+    },
+    {
+      "time_ms": 7403.633,
+      "event": "all persisted committed logs and state digests agreed",
+      "members": {
+        "0": {
+          "role": "follower",
+          "term": 5,
+          "commit": 80,
+          "isolated": false
+        },
+        "1": {
+          "role": "leader",
+          "term": 5,
+          "commit": 80,
+          "isolated": false
+        },
+        "2": {
+          "role": "follower",
+          "term": 5,
+          "commit": 80,
+          "isolated": false
+        }
+      }
+    }
+  ]
+}
