@@ -1,0 +1,348 @@
+{
+  "title": "When should a replica audit spend its read budget?",
+  "answer": "With 32 keys, periodic probes caught 29.4% of single missing writes versus 26.0% for identical end probes. Native keys showed 15.5% versus 15.5%.",
+  "metric": "Single-write omissions detectable by replay (%)",
+  "unit": "%",
+  "digits": 2,
+  "rows": [
+    [
+      "Native · none",
+      0.0,
+      "0/928 write omissions caught · 0 probes per run · median 562.1 ms"
+    ],
+    [
+      "Native · end",
+      15.517,
+      "144/928 write omissions caught · 24 probes per run · median 963.9 ms"
+    ],
+    [
+      "Native · periodic",
+      15.517,
+      "144/928 write omissions caught · 24 probes per run · median 872.6 ms"
+    ],
+    [
+      "32 keys · none",
+      16.272,
+      "151/928 write omissions caught · 0 probes per run · median 859.8 ms"
+    ],
+    [
+      "32 keys · end",
+      25.97,
+      "241/928 write omissions caught · 24 probes per run · median 1042.2 ms"
+    ],
+    [
+      "32 keys · periodic",
+      29.418,
+      "273/928 write omissions caught · 24 probes per run · median 1045.5 ms"
+    ]
+  ],
+  "method": "Thirty-six fresh three-process runs replayed six Twitter trace slices with native keys and a 32-key collision stress test. Each schedule added zero or 24 real reads. We checked each intact history, then removed each write individually offline to test for a contradiction.",
+  "boundary": "Detection measures audit sensitivity to an omitted log entry. The 32-key mapping is imposed, and these runs do not estimate replica failure rates.",
+  "source": "Twitter cache traces · cluster 012 and local QuorumKV runs",
+  "sourceUrl": "https://github.com/twitter/cache-trace/tree/1c503676d6972d4394a360e09162149a6c00f516/samples/2020Mar",
+  "details": {
+    "archive_sha256": "e9a153a7c11ab427304fb560f45113fb5a4d81ca8c26af97674ec61b624aaef3",
+    "input_hashes": {
+      "cluster012.csv": "ae31b13ac6666b7793a653485afd27d1a77bef34a9982b982d032a9cf85018ca",
+      "cluster012-late.csv": "bb875dd8308a3bcbd3d14b7ccd4337f32bac1a37473671fe4c96047529df0a2f"
+    },
+    "extra_witnesses_by_stress_pair": [
+      7,
+      4,
+      1,
+      11,
+      9,
+      0
+    ],
+    "runs": {
+      "cluster012.csv/0/0/Unprobed": {
+        "writes": 154,
+        "witnessed": 0,
+        "probes": 0,
+        "elapsed_ms": 615.306,
+        "work_p95_ms": 29.671,
+        "retries": 0
+      },
+      "cluster012.csv/0/0/At the end": {
+        "writes": 154,
+        "witnessed": 24,
+        "probes": 24,
+        "elapsed_ms": 1125.504,
+        "work_p95_ms": 58.639,
+        "retries": 0
+      },
+      "cluster012.csv/0/0/Every 24 requests": {
+        "writes": 154,
+        "witnessed": 24,
+        "probes": 24,
+        "elapsed_ms": 785.002,
+        "work_p95_ms": 30.14,
+        "retries": 0
+      },
+      "cluster012.csv/0/32/Unprobed": {
+        "writes": 154,
+        "witnessed": 26,
+        "probes": 0,
+        "elapsed_ms": 871.406,
+        "work_p95_ms": 24.869,
+        "retries": 0
+      },
+      "cluster012.csv/0/32/At the end": {
+        "writes": 154,
+        "witnessed": 38,
+        "probes": 24,
+        "elapsed_ms": 1111.931,
+        "work_p95_ms": 28.994,
+        "retries": 0
+      },
+      "cluster012.csv/0/32/Every 24 requests": {
+        "writes": 154,
+        "witnessed": 45,
+        "probes": 24,
+        "elapsed_ms": 1607.734,
+        "work_p95_ms": 62.276,
+        "retries": 0
+      },
+      "cluster012.csv/600/0/At the end": {
+        "writes": 157,
+        "witnessed": 24,
+        "probes": 24,
+        "elapsed_ms": 1183.356,
+        "work_p95_ms": 65.098,
+        "retries": 0
+      },
+      "cluster012.csv/600/0/Every 24 requests": {
+        "writes": 157,
+        "witnessed": 24,
+        "probes": 24,
+        "elapsed_ms": 921.651,
+        "work_p95_ms": 50.03,
+        "retries": 0
+      },
+      "cluster012.csv/600/0/Unprobed": {
+        "writes": 157,
+        "witnessed": 0,
+        "probes": 0,
+        "elapsed_ms": 564.433,
+        "work_p95_ms": 24.628,
+        "retries": 0
+      },
+      "cluster012.csv/600/32/At the end": {
+        "writes": 157,
+        "witnessed": 40,
+        "probes": 24,
+        "elapsed_ms": 991.871,
+        "work_p95_ms": 26.289,
+        "retries": 0
+      },
+      "cluster012.csv/600/32/Every 24 requests": {
+        "writes": 157,
+        "witnessed": 44,
+        "probes": 24,
+        "elapsed_ms": 1012.779,
+        "work_p95_ms": 25.601,
+        "retries": 0
+      },
+      "cluster012.csv/600/32/Unprobed": {
+        "writes": 157,
+        "witnessed": 25,
+        "probes": 0,
+        "elapsed_ms": 848.183,
+        "work_p95_ms": 28.567,
+        "retries": 0
+      },
+      "cluster012.csv/1200/0/Every 24 requests": {
+        "writes": 150,
+        "witnessed": 24,
+        "probes": 24,
+        "elapsed_ms": 873.112,
+        "work_p95_ms": 46.103,
+        "retries": 0
+      },
+      "cluster012.csv/1200/0/Unprobed": {
+        "writes": 150,
+        "witnessed": 0,
+        "probes": 0,
+        "elapsed_ms": 559.759,
+        "work_p95_ms": 25.703,
+        "retries": 0
+      },
+      "cluster012.csv/1200/0/At the end": {
+        "writes": 150,
+        "witnessed": 24,
+        "probes": 24,
+        "elapsed_ms": 918.516,
+        "work_p95_ms": 65.394,
+        "retries": 0
+      },
+      "cluster012.csv/1200/32/Every 24 requests": {
+        "writes": 150,
+        "witnessed": 46,
+        "probes": 24,
+        "elapsed_ms": 1162.289,
+        "work_p95_ms": 28.414,
+        "retries": 0
+      },
+      "cluster012.csv/1200/32/Unprobed": {
+        "writes": 150,
+        "witnessed": 27,
+        "probes": 0,
+        "elapsed_ms": 1051.61,
+        "work_p95_ms": 51.763,
+        "retries": 0
+      },
+      "cluster012.csv/1200/32/At the end": {
+        "writes": 150,
+        "witnessed": 45,
+        "probes": 24,
+        "elapsed_ms": 1077.93,
+        "work_p95_ms": 25.608,
+        "retries": 0
+      },
+      "cluster012-late.csv/0/0/At the end": {
+        "writes": 153,
+        "witnessed": 24,
+        "probes": 24,
+        "elapsed_ms": 874.054,
+        "work_p95_ms": 48.125,
+        "retries": 0
+      },
+      "cluster012-late.csv/0/0/Every 24 requests": {
+        "writes": 153,
+        "witnessed": 24,
+        "probes": 24,
+        "elapsed_ms": 2001.204,
+        "work_p95_ms": 195.443,
+        "retries": 0
+      },
+      "cluster012-late.csv/0/0/Unprobed": {
+        "writes": 153,
+        "witnessed": 0,
+        "probes": 0,
+        "elapsed_ms": 686.749,
+        "work_p95_ms": 39.48,
+        "retries": 0
+      },
+      "cluster012-late.csv/0/32/At the end": {
+        "writes": 153,
+        "witnessed": 37,
+        "probes": 24,
+        "elapsed_ms": 1075.613,
+        "work_p95_ms": 26.646,
+        "retries": 0
+      },
+      "cluster012-late.csv/0/32/Every 24 requests": {
+        "writes": 153,
+        "witnessed": 48,
+        "probes": 24,
+        "elapsed_ms": 1045.319,
+        "work_p95_ms": 24.219,
+        "retries": 0
+      },
+      "cluster012-late.csv/0/32/Unprobed": {
+        "writes": 153,
+        "witnessed": 25,
+        "probes": 0,
+        "elapsed_ms": 880.669,
+        "work_p95_ms": 30.203,
+        "retries": 0
+      },
+      "cluster012-late.csv/600/0/Every 24 requests": {
+        "writes": 152,
+        "witnessed": 24,
+        "probes": 24,
+        "elapsed_ms": 777.305,
+        "work_p95_ms": 35.165,
+        "retries": 0
+      },
+      "cluster012-late.csv/600/0/Unprobed": {
+        "writes": 152,
+        "witnessed": 0,
+        "probes": 0,
+        "elapsed_ms": 552.735,
+        "work_p95_ms": 25.37,
+        "retries": 0
+      },
+      "cluster012-late.csv/600/0/At the end": {
+        "writes": 152,
+        "witnessed": 24,
+        "probes": 24,
+        "elapsed_ms": 1009.316,
+        "work_p95_ms": 63.806,
+        "retries": 0
+      },
+      "cluster012-late.csv/600/32/Every 24 requests": {
+        "writes": 152,
+        "witnessed": 50,
+        "probes": 24,
+        "elapsed_ms": 1045.658,
+        "work_p95_ms": 27.54,
+        "retries": 0
+      },
+      "cluster012-late.csv/600/32/Unprobed": {
+        "writes": 152,
+        "witnessed": 27,
+        "probes": 0,
+        "elapsed_ms": 802.787,
+        "work_p95_ms": 24.375,
+        "retries": 0
+      },
+      "cluster012-late.csv/600/32/At the end": {
+        "writes": 152,
+        "witnessed": 41,
+        "probes": 24,
+        "elapsed_ms": 956.768,
+        "work_p95_ms": 25.037,
+        "retries": 0
+      },
+      "cluster012-late.csv/1200/0/Unprobed": {
+        "writes": 162,
+        "witnessed": 0,
+        "probes": 0,
+        "elapsed_ms": 539.344,
+        "work_p95_ms": 25.173,
+        "retries": 0
+      },
+      "cluster012-late.csv/1200/0/At the end": {
+        "writes": 162,
+        "witnessed": 24,
+        "probes": 24,
+        "elapsed_ms": 748.292,
+        "work_p95_ms": 27.998,
+        "retries": 0
+      },
+      "cluster012-late.csv/1200/0/Every 24 requests": {
+        "writes": 162,
+        "witnessed": 24,
+        "probes": 24,
+        "elapsed_ms": 872.133,
+        "work_p95_ms": 38.802,
+        "retries": 0
+      },
+      "cluster012-late.csv/1200/32/Unprobed": {
+        "writes": 162,
+        "witnessed": 21,
+        "probes": 0,
+        "elapsed_ms": 815.583,
+        "work_p95_ms": 27.934,
+        "retries": 0
+      },
+      "cluster012-late.csv/1200/32/At the end": {
+        "writes": 162,
+        "witnessed": 40,
+        "probes": 24,
+        "elapsed_ms": 1008.793,
+        "work_p95_ms": 30.704,
+        "retries": 0
+      },
+      "cluster012-late.csv/1200/32/Every 24 requests": {
+        "writes": 162,
+        "witnessed": 40,
+        "probes": 24,
+        "elapsed_ms": 979.683,
+        "work_p95_ms": 33.873,
+        "retries": 0
+      }
+    }
+  }
+}

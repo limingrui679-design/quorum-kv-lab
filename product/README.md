@@ -85,3 +85,13 @@ Save a baseline in the relevant view, change one input and open **Compare**. Eac
 Removing one write at a time reveals a blind spot. Only nine of 43,641 omissions contradict a later read. All nine repeat the same underlying observation.
 
 [Open the comparison](https://quorum-kv.limingrui2.chatgpt.site/?study=detection) · [Data and method](validation/README.md) · [Recomputed results](validation/results.json)
+
+## When should a replica audit spend its read budget?
+
+With 32 keys, periodic probes caught 29.4% of single missing writes versus 26.0% for identical end probes. Native keys showed 15.5% versus 15.5%.
+
+Thirty-six fresh three-process runs replayed six Twitter trace slices with native keys and a 32-key collision stress test. Each schedule added zero or 24 real reads. We checked each intact history, then removed each write individually offline to test for a contradiction.
+
+Detection measures audit sensitivity to an omitted log entry. The 32-key mapping is imposed, and these runs do not estimate replica failure rates.
+
+[Compare the results](https://quorum-kv.limingrui2.chatgpt.site/?replica=0.0) · [Reproduce the check](validation/replication/README.md) · [Aggregate results](validation/replication/results.json)

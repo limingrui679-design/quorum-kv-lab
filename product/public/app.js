@@ -250,7 +250,21 @@ function performance(s) {
   };
 }
 let timer;
+// Validate the complete public scenario before restoring a link.
+function canRestore(s, int, object) {
+  const t = data.traces.find((r) => r.key === s.key && r.scenario === s.scenario);
+  return (
+    !!t &&
+    int(s.idx, 0, t.events.length - 1) &&
+    int(s.node, 0, 2) &&
+    s.playing === false &&
+    int(s.ms, 0, 60000) &&
+    [12, 17].includes(s.cluster) &&
+    [1, 8, 32].includes(s.clients)
+  );
+}
 start({
+  canRestore,
   brand: "Quorum KV Lab",
   icon: svg(
     34,
