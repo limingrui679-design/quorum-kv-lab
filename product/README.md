@@ -71,3 +71,11 @@ The full release is already in [public/](public/). To regenerate research data, 
 Use a local Go toolchain and Python 3.10+. Follow [the capture sequence](METHODS.md#reproduction) beginning with `sh compile.sh`. A new capture produces new election times and journal hashes. Keep each capture together with its own test fixtures.
 
 Review any regenerated data and reference changes before running `npm run record`. Rerun both local checks before publishing the contents of `public/`. The checksum file identifies the release under test. Updating it does not publish a site.
+
+## How to compare runs
+
+Save a baseline in the relevant view, change one input and open **Compare**. Each saved column shows current minus saved for eligible measurements. Percentages use percentage points. A change in the comparison scope suppresses the arithmetic while retaining both observations. The exported JSON includes the reading guide, the relevant input changes and the signed differences.
+
+- **Was the write durable when the client heard back?** Save a step before acknowledgement, then advance the trace. Check which replicas committed the entry. A log copy alone cannot establish that a client saw a durable write.
+- **Can the checker reject an invalid read?** Inspect the recorded history and the stale-read control together. A valid ordering explains this recording. The deliberately invalid control tests whether the checker catches the violation.
+- **Does the batching choice survive a traffic shift?** Fix the cluster and vary the deadline. Follow the policy selected on early traffic into later traffic, then compare the loss against the best later policy.

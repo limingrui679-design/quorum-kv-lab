@@ -69,7 +69,7 @@ function topology(x, s) {
                 : a.id === x.leader
                   ? "#7df2be"
                   : "#acc9e9";
-          return `<g role="button" tabindex="0" data-a="node" data-v="${i}" aria-label="Node ${i} journal" transform="translate(${u} ${v})"><rect x="-98" y="-48" width="196" height="96" rx="10" fill="#192c36" stroke="${tone}" stroke-width="${s.node === i ? 4 : 1.3}"/><text y="-20" style="fill:${tone}">N${i} · ${!a.up ? "offline" : a.isolated ? "isolated" : a.role}</text><text y="7">term ${a.term} · log ${a.last}</text><text y="31">commit ${a.commit} · ${e(a.value ?? "∅")}</text></g>`;
+          return `<g role="button" tabindex="0" data-a="node" data-v="${i}" aria-pressed="${s.node === i}" transform="translate(${u} ${v})"><rect x="-98" y="-48" width="196" height="96" rx="10" fill="#192c36" stroke="${tone}" stroke-width="${s.node === i ? 4 : 1.3}"/><text y="-20" style="fill:${tone}">N${i} · ${!a.up ? "offline" : a.isolated ? "isolated" : a.role}</text><text y="7">term ${a.term} · log ${a.last}</text><text y="31">commit ${a.commit} · ${e(a.value ?? "∅")}</text></g>`;
         })
         .join("") +
       `<text x="273" y="173" class="centre">${x.connected} connected</text>`,
@@ -77,7 +77,7 @@ function topology(x, s) {
   );
 }
 function tape(s, t) {
-  return `<div class="tape scroll">${t.events.map((x, i) => b(`<small>${f(x.ms)} ms</small>${x.kind.replaceAll("_", " ")}`, "idx", i, s.idx === i ? "chosen" : "", 'aria-label="' + e(x.label) + '"')).join("")}</div>`;
+  return `<div class="tape scroll">${t.events.map((x, i) => b(`<small>${f(x.ms)} ms</small>${x.kind.replaceAll("_", " ")}`, "idx", i, s.idx === i ? "chosen" : "", 'aria-pressed="' + (s.idx === i) + '" title="' + e(x.label) + '"')).join("")}</div>`;
 }
 function journal(s, t, x) {
   const n = x.nodes[s.node];
