@@ -8,6 +8,10 @@ A three-process Go key-value store lets you follow a write from the client into 
 
 At eight concurrent clients on the early write-heavy trace, fixed batching reached **441 requests/s**, versus **189 requests/s** for queue-draining batching. At 32 clients, the better choice depended on the workload. Using only the early slice to select a policy yielded **759 requests/s** with queue-draining batching on the later cluster-012 slice and **764 requests/s** with fixed batching on cluster 017. Both choices retained first place across these two trace pairs. [Experiment and repetitions](results/REPORT.md) · [Paired comparison](comparisons/window_transfer.py)
 
+## Select a policy for a latency deadline
+
+At 32 clients on cluster 012, selecting on 50 ms picked queue-draining batches in the early trace; the later trace sustained **743.3** deadline-qualified requests/s. Tightening that budget to 25 ms picked fixed batching and yielded **8.0** requests/s. The replay inspects measured client call/end timestamps and excludes warm-up. Each rate is the median of three fresh clusters. These are local process measurements on replayed public cache requests. [Compare on-time completions](https://limingrui679-design.github.io/quorum-kv-lab/#follow-up) · [Inspect the selection rule](comparisons/deadline_transfer.py)
+
 ## How to use it
 
 Run `make verify` to build the executables and check the archived histories, or `make demo` to watch an acknowledged write survive a leader exit. Requires Go 1.23+ and Python 3.10+ on macOS or Linux. [Full reproduction](PROJECT_GUIDE.md#how-to-use-it)

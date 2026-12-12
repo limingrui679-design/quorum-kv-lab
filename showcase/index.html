@@ -6,12 +6,12 @@
     <title>Quorum KV Lab · Replicated writes</title>
     <link rel="stylesheet" href="study.css" />
     <script src="study.js" defer></script>
-  </head>
+  <link rel="stylesheet" href="follow-up.css"><script defer src="follow-up.js"></script></head>
   <body>
     <a class="skip" href="#main">Skip to study</a>
     <header>
       <a class="brand" href="#main">▤ Quorum KV Lab</a>
-      <nav>
+      <nav><a href="#follow-up">Deadline replay</a>
         <a href="#replay">Fault replay</a
         ><a href="https://github.com/limingrui679-design/quorum-kv-lab"
           >Source ↗</a
@@ -28,6 +28,11 @@
           restart.
         </p>
       </div>
+      <section id="follow-up" class="case-replay" aria-labelledby="follow-up-title">
+        <div class="case-story"><p class="case-label">Deadline replay</p><h2 id="follow-up-title">Which batches finish on time?</h2><p>Choose a latency budget. The early trace selects a policy by median on-time throughput, then the later trace tests that choice at 32 concurrent clients.</p>
+          <div class="case-controls"><label>Trace<select data-control="trace"><option>012</option><option>017</option></select></label><label>Deadline (ms)<select data-control="deadlinems"><option>50</option><option>10</option><option>25</option><option>100</option><option>250</option></select></label></div><p class="case-links"><a href="deadlines.json">Download deadline results</a> · <a href="https://github.com/limingrui679-design/quorum-kv-lab/blob/main/comparisons/deadline_transfer.py">Inspect request replay</a></p></div>
+        <div class="case-reading" aria-live="polite"><strong class="case-unit">Loading comparison…</strong><div class="case-bars"></div><p class="case-result"></p><p class="case-method"></p></div>
+      </section>
       <section class="workbench">
         <div class="controls">
           <div>

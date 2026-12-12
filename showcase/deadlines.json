@@ -1,0 +1,206 @@
+[
+  {
+    "cluster": 12,
+    "deadline_ms": 10,
+    "selected": "adaptive",
+    "early_ties": [
+      "adaptive",
+      "fixed",
+      "single"
+    ],
+    "late_best": "adaptive",
+    "early": {
+      "single": 0.0,
+      "fixed": 0.0,
+      "adaptive": 0.0
+    },
+    "late": {
+      "single": 0.0,
+      "fixed": 0.0,
+      "adaptive": 0.0
+    },
+    "regret": 0.0
+  },
+  {
+    "cluster": 12,
+    "deadline_ms": 25,
+    "selected": "fixed",
+    "early_ties": [
+      "fixed"
+    ],
+    "late_best": "fixed",
+    "early": {
+      "single": 0.034115349249576606,
+      "fixed": 8.056742124141177,
+      "adaptive": 0.5132223287940363
+    },
+    "late": {
+      "single": 0.03400700954786476,
+      "fixed": 7.957965528704537,
+      "adaptive": 0.50601857429629
+    },
+    "regret": 0.0
+  },
+  {
+    "cluster": 12,
+    "deadline_ms": 50,
+    "selected": "adaptive",
+    "early_ties": [
+      "adaptive"
+    ],
+    "late_best": "adaptive",
+    "early": {
+      "single": 0.06823069849915321,
+      "fixed": 719.5182566245327,
+      "adaptive": 753.9236009984394
+    },
+    "late": {
+      "single": 0.06801401909572952,
+      "fixed": 720.9513489155969,
+      "adaptive": 743.34128564125
+    },
+    "regret": 0.0
+  },
+  {
+    "cluster": 12,
+    "deadline_ms": 100,
+    "selected": "adaptive",
+    "early_ties": [
+      "adaptive"
+    ],
+    "late_best": "adaptive",
+    "early": {
+      "single": 0.16198471097936226,
+      "fixed": 755.3195741382355,
+      "adaptive": 769.8334931910545
+    },
+    "late": {
+      "single": 0.13841737207183893,
+      "fixed": 746.0592683160504,
+      "adaptive": 759.0278614444351
+    },
+    "regret": 0.0
+  },
+  {
+    "cluster": 12,
+    "deadline_ms": 250,
+    "selected": "adaptive",
+    "early_ties": [
+      "adaptive"
+    ],
+    "late_best": "adaptive",
+    "early": {
+      "single": 0.39146716528669895,
+      "fixed": 755.3195741382355,
+      "adaptive": 769.8334931910545
+    },
+    "late": {
+      "single": 0.3806477731975571,
+      "fixed": 746.0592683160504,
+      "adaptive": 759.0278614444351
+    },
+    "regret": 0.0
+  },
+  {
+    "cluster": 17,
+    "deadline_ms": 10,
+    "selected": "adaptive",
+    "early_ties": [
+      "adaptive",
+      "fixed",
+      "single"
+    ],
+    "late_best": "adaptive",
+    "early": {
+      "single": 0.0,
+      "fixed": 0.0,
+      "adaptive": 0.0
+    },
+    "late": {
+      "single": 0.0,
+      "fixed": 0.0,
+      "adaptive": 0.0
+    },
+    "regret": 0.0
+  },
+  {
+    "cluster": 17,
+    "deadline_ms": 25,
+    "selected": "fixed",
+    "early_ties": [
+      "fixed"
+    ],
+    "late_best": "fixed",
+    "early": {
+      "single": 0.03300223619852258,
+      "fixed": 8.224599239464522,
+      "adaptive": 0.49708751256677
+    },
+    "late": {
+      "single": 0.034703176594744464,
+      "fixed": 8.148117498400614,
+      "adaptive": 0.5080901394261736
+    },
+    "regret": 0.0
+  },
+  {
+    "cluster": 17,
+    "deadline_ms": 50,
+    "selected": "fixed",
+    "early_ties": [
+      "fixed"
+    ],
+    "late_best": "fixed",
+    "early": {
+      "single": 0.06600447239704516,
+      "fixed": 759.1818645089347,
+      "adaptive": 735.1924310862528
+    },
+    "late": {
+      "single": 0.06940635318948893,
+      "fixed": 756.756412663957,
+      "adaptive": 752.9895866295893
+    },
+    "regret": 0.0
+  },
+  {
+    "cluster": 17,
+    "deadline_ms": 100,
+    "selected": "fixed",
+    "early_ties": [
+      "fixed"
+    ],
+    "late_best": "fixed",
+    "early": {
+      "single": 0.13382435832328418,
+      "fixed": 771.056178699799,
+      "adaptive": 745.631268850155
+    },
+    "late": {
+      "single": 0.1735158829737223,
+      "fixed": 763.8860154750575,
+      "adaptive": 762.1352091392604
+    },
+    "regret": 0.0
+  },
+  {
+    "cluster": 17,
+    "deadline_ms": 250,
+    "selected": "fixed",
+    "early_ties": [
+      "fixed"
+    ],
+    "late_best": "fixed",
+    "early": {
+      "single": 0.39602683438227093,
+      "fixed": 771.056178699799,
+      "adaptive": 745.631268850155
+    },
+    "late": {
+      "single": 0.3817349425421891,
+      "fixed": 763.8860154750575,
+      "adaptive": 762.1352091392604
+    },
+    "regret": 0.0
+  }
+]
