@@ -131,6 +131,17 @@ const spec = {
     },
   ],
 };
+const guide = {
+  label: "Does the timing of a read matter?",
+  actions: [
+    [0, 1, "Native keys"],
+    [0, 4, "32 keys"],
+    [4, 4, "Earlier trace"],
+    [1, 4, "Later trace"],
+  ],
+  data: null,
+  groups: [],
+};
 const host = document.querySelector("#follow-up");
 const enc = (s) =>
   String(s).replace(
@@ -244,14 +255,29 @@ function mount(origin, idx = 0, ref = 0) {
   document.body.append(d);
   const options = (labels) =>
     labels.map((v, i) => `<option value="${i}">${enc(v)}</option>`).join("");
+  const viewOptions = guide.groups.length
+    ? guide.groups
+        .map(
+          ([label, from, to]) =>
+            `<optgroup label="${enc(label)}">${spec.views
+              .slice(from, to)
+              .map((v, n) => `<option value="${n + from}">${enc(v.name)}</option>`)
+              .join("")}</optgroup>`,
+        )
+        .join("")
+    : options(spec.views.map((v) => v.name));
   d.innerHTML = `<div class="rp-head"><span>${enc(spec.tag)}</span><button type="button" data-rp="close" autofocus>Close <span aria-hidden="true">×</span></button></div>
  <div class="rp-body">
  <h2 id="replica-title">${enc(spec.title)}</h2><p class="rp-find">${enc(spec.answer)}</p>
+ <div class="rp-jumps" role="group" aria-label="${enc(guide.label)}">
+ <strong>${enc(guide.label)}</strong>
+ ${guide.actions.map(([, , name], i) => `<button type="button" data-jump="${i}">${enc(name)}</button>`).join("")}</div>
  <div class="rp-tools">
- <label ${spec.views.length < 2 ? "hidden" : ""}>${enc(spec.filter)}<select data-rp="slice">${options(spec.views.map((v) => v.name))}</select></label>
+ <label ${spec.views.length < 2 ? "hidden" : ""}>${enc(spec.filter)}<select data-rp="slice">${viewOptions}</select></label>
  <label>Compare against<select data-rp="ref"></select></label>
  <button data-rp="reset" type="button">Reset comparison</button>
  </div>
+ <div class="rp-cue" role="status" aria-atomic="true"><strong></strong><span></span></div>
  <div class="rp-results">
  <section aria-labelledby="rp-caption"><h3 id="rp-caption">${enc(spec.metric)}</h3>
  <p class="rp-key"></p>
@@ -277,6 +303,28 @@ function mount(origin, idx = 0, ref = 0) {
   const draw = () => {
     if (plot.clientWidth > 0) plot.innerHTML = chart(rows, ref, plot.clientWidth, false, cur.name);
   };
+  const fmt = (x, n) => (x > 0 ? "+" : "") + num(x, n);
+  function describePair() {
+    const count = (i) => parseInt(rows[i][2], 10);
+    const a = count(2) - count(1),
+      b = count(5) - count(4);
+    return [
+      "Extra omissions detected · periodic minus end",
+      "Native keys " +
+        fmt(a, 0) +
+        ", 32 keys " +
+        fmt(b, 0) +
+        ". Each schedule reads the same keys 24 times per run in total. An earlier read can expose a value before another write replaces it. The 32-key test forces more overwrites.",
+    ];
+  }
+  const jumps = [...d.querySelectorAll("[data-jump]")];
+  jumps.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        const [slice, base] = guide.actions[i];
+        update(slice, base);
+      }),
+  );
   function update(index, choice) {
     idx = index;
     cur = spec.views[idx];
@@ -296,6 +344,13 @@ function mount(origin, idx = 0, ref = 0) {
     pick.innerHTML = options(rows.map((r) => r[0]));
     pick.value = String(ref);
     const [label, base] = rows[ref];
+    const [headline, reading] = describePair();
+    dom(d, ".rp-cue strong").textContent = headline;
+    dom(d, ".rp-cue span").textContent = reading;
+    jumps.forEach((b, i) => {
+      const [slice, base] = guide.actions[i];
+      b.setAttribute("aria-pressed", String(idx === slice && ref === base));
+    });
     el("base").textContent = label;
     el("list").innerHTML = rows
       .map(
@@ -339,7 +394,7 @@ function mount(origin, idx = 0, ref = 0) {
         ci?.[1],
         rows[ref][0],
         +(v - rows[ref][1]).toFixed(9),
-        spec.unit === "%" ? "pp" : spec.unit,
+        unit === "%" ? "pp" : unit.trim(),
         detail,
         spec.sourceUrl,
       ]),
