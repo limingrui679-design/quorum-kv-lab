@@ -1,5 +1,18 @@
 # Quorum KV Lab
 
+**[Live Demo · Failure lab](https://quorum-kv.limingrui2.chatgpt.site/#lab)**  ·  [Source](product/public/)  ·  [Architecture & walkthrough](product/README.md)  ·  [Test runs](https://github.com/limingrui679-design/quorum-kv-lab/actions/workflows/product.yml)
+
+Step through a replicated write during a partition. Inspect the journal, acknowledgement and recovery on each node.
+
+<details>
+<summary>Preview on desktop and mobile</summary>
+
+[![Quorum KV Lab · Failure lab on desktop](product/screens/desktop.png)](https://quorum-kv.limingrui2.chatgpt.site/#lab)
+
+[Mobile view](product/screens/mobile.png) · [Reproduce these results](product/README.md#verification)
+
+</details>
+
 A three-process Go key-value store lets you follow a write from the client into replicated journals. Compare three batching policies on public cache traces, then replay the cluster through leader exits, a partition and a restart.
 
 [**Explore throughput and replay the faults**](https://limingrui679-design.github.io/quorum-kv-lab/) · [Project guide](PROJECT_GUIDE.md) · [Replication implementation](raft/)

@@ -1,0 +1,29 @@
+{
+  "key": "quorum",
+  "live": "https://quorum-kv.limingrui2.chatgpt.site",
+  "repos": [
+    {
+      "name": "limingrui679-design/quorum-kv-lab",
+      "revision": "c0ae26c1a89df81a8c9e8695017550ac196d4b86"
+    }
+  ],
+  "tabs": {
+    "lab": 0,
+    "proof": 0,
+    "bench": 0
+  },
+  "assets": {
+    "app.js": "ce5f19ff146ea06fc6c7402ee4a0a8b921c0713fa81f1ebaa36a826aef2fa7fb",
+    "config.js": "4d6803ea325cb078118fc5731c8bb23bb9744d39f33eca5e3997a92c0ac862d4",
+    "core.css": "828c333e2d488e6dc002e2f7f62d603e36646b8ff7a7b774b892c723f8307bda",
+    "index.html": "4a08189198df83bbf013e31afc31bacd3c168f5aea0a5ae894ee82f50bb0ba8a",
+    "quorum-bench.json": "433e769336f78d68caab7a5763012556b5b8ad2976e7c76baf5f6931b8db872a",
+    "quorum-license.txt": "a8d94bfb6c56753d549f583d205be8c2f961e011228419a8acb77db20daaccd9",
+    "quorum-notice.txt": "971867d561a99a980ff585b92a9578d29bbe0af389b8838dcd4ec644564758b8",
+    "quorum-source.json": "9800ff2429a113603a2a15526c87d5189dd7cf115ad6c3c1d26de97c20c654e4",
+    "quorum-traces.json": "f52a8a5d5ae9dd0011e30d1bb8e37d6fc55a8aa1b2c290ab605391f15cc8a476",
+    "quorum.js": "324a8973dc138d63d956b084064c5d071613815efc2765703aecc14b4390adc1",
+    "studio.js": "215c905eac80c985f674fdce78776cb5224d0b8bacee5c7ba13a276ede365f2c",
+    "style.css": "1d44cc4b048535c02dc49fc0529e5b3638012872d879940f38fa56854c317765"
+  }
+}

@@ -1,0 +1,2537 @@
+{
+  "id": "leader_exit-cart",
+  "scenario": "leader_exit",
+  "key": "cart:42",
+  "initial": "1",
+  "value": "2",
+  "newer": "3",
+  "initialLeader": 2,
+  "target": 2,
+  "events": [
+    {
+      "kind": "elected",
+      "label": "A leader wins the first election",
+      "ms": 1596.757,
+      "leader": 2,
+      "acknowledged": false,
+      "request": null,
+      "reply": null,
+      "nodes": [
+        {
+          "id": 0,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 1,
+          "last": 1,
+          "value": null,
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            }
+          ],
+          "wal": "139eb1af8104461d6c1977809afe7098121e09372629b865d52583d22340ffde",
+          "prefix": "c4aee727f36a69673ea6ca7a9f9d1f1745e05555531ef40f25c9a3b4b7dd9e6b",
+          "state": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        {
+          "id": 1,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 1,
+          "last": 1,
+          "value": null,
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            }
+          ],
+          "wal": "139eb1af8104461d6c1977809afe7098121e09372629b865d52583d22340ffde",
+          "prefix": "c4aee727f36a69673ea6ca7a9f9d1f1745e05555531ef40f25c9a3b4b7dd9e6b",
+          "state": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        {
+          "id": 2,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 1,
+          "last": 1,
+          "value": null,
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            }
+          ],
+          "wal": "482e126dcb2fa3610f4476f0b526d52c209db31f662fba853d7f3206efff129e",
+          "prefix": "c4aee727f36a69673ea6ca7a9f9d1f1745e05555531ef40f25c9a3b4b7dd9e6b",
+          "state": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        }
+      ]
+    },
+    {
+      "kind": "seed",
+      "label": "All three journals hold the starting value",
+      "ms": 1644.457,
+      "leader": 2,
+      "acknowledged": false,
+      "request": {
+        "id": "write-1",
+        "op": "put",
+        "key": "cart:42",
+        "value": "1"
+      },
+      "reply": {
+        "ok": true
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 2,
+          "last": 2,
+          "value": "1",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            }
+          ],
+          "wal": "25ce0b3ab07e873d3256b7713ce65bf5411a52ff10877347c5d1765be248391b",
+          "prefix": "8380f7ae10d23e80f85a99b490a08c45d653bc21a930fd4f3f277023fdbfc9cb",
+          "state": "80fc5797f06fbae14e1b9ad625e4577640741257cfe9114f2478b16e36eb48e0"
+        },
+        {
+          "id": 1,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 2,
+          "last": 2,
+          "value": "1",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            }
+          ],
+          "wal": "25ce0b3ab07e873d3256b7713ce65bf5411a52ff10877347c5d1765be248391b",
+          "prefix": "8380f7ae10d23e80f85a99b490a08c45d653bc21a930fd4f3f277023fdbfc9cb",
+          "state": "80fc5797f06fbae14e1b9ad625e4577640741257cfe9114f2478b16e36eb48e0"
+        },
+        {
+          "id": 2,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 2,
+          "last": 2,
+          "value": "1",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            }
+          ],
+          "wal": "1c599b92dc8183d4ae5ac34ca0bff702c3184d80e76b91de918cfa3963b0ba08",
+          "prefix": "8380f7ae10d23e80f85a99b490a08c45d653bc21a930fd4f3f277023fdbfc9cb",
+          "state": "80fc5797f06fbae14e1b9ad625e4577640741257cfe9114f2478b16e36eb48e0"
+        }
+      ]
+    },
+    {
+      "kind": "submitted",
+      "label": "The client submits the new value",
+      "ms": 1653.161,
+      "leader": 2,
+      "acknowledged": false,
+      "request": {
+        "id": "write-2",
+        "op": "put",
+        "key": "cart:42",
+        "value": "2"
+      },
+      "reply": null,
+      "nodes": [
+        {
+          "id": 0,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 2,
+          "last": 2,
+          "value": "1",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            }
+          ],
+          "wal": "25ce0b3ab07e873d3256b7713ce65bf5411a52ff10877347c5d1765be248391b",
+          "prefix": "8380f7ae10d23e80f85a99b490a08c45d653bc21a930fd4f3f277023fdbfc9cb",
+          "state": "80fc5797f06fbae14e1b9ad625e4577640741257cfe9114f2478b16e36eb48e0"
+        },
+        {
+          "id": 1,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 2,
+          "last": 2,
+          "value": "1",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            }
+          ],
+          "wal": "25ce0b3ab07e873d3256b7713ce65bf5411a52ff10877347c5d1765be248391b",
+          "prefix": "8380f7ae10d23e80f85a99b490a08c45d653bc21a930fd4f3f277023fdbfc9cb",
+          "state": "80fc5797f06fbae14e1b9ad625e4577640741257cfe9114f2478b16e36eb48e0"
+        },
+        {
+          "id": 2,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 2,
+          "last": 2,
+          "value": "1",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            }
+          ],
+          "wal": "1c599b92dc8183d4ae5ac34ca0bff702c3184d80e76b91de918cfa3963b0ba08",
+          "prefix": "8380f7ae10d23e80f85a99b490a08c45d653bc21a930fd4f3f277023fdbfc9cb",
+          "state": "80fc5797f06fbae14e1b9ad625e4577640741257cfe9114f2478b16e36eb48e0"
+        }
+      ]
+    },
+    {
+      "kind": "ack",
+      "label": "The client receives a successful write reply",
+      "ms": 1712.86,
+      "leader": 2,
+      "acknowledged": true,
+      "request": {
+        "id": "write-2",
+        "op": "put",
+        "key": "cart:42",
+        "value": "2"
+      },
+      "reply": {
+        "ok": true
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 3,
+          "last": 3,
+          "value": "2",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "wal": "6d0f00909523c1d22178ebdb1d06355353c1144187de22471b5efaa36b0fe377",
+          "prefix": "13540e6e00372a6c075466b8cf3caec5f72fecd4ff6d099fd4e99bf8754d34a5",
+          "state": "982e45c84c7fa91e26f30912a76544db93eba318c5b9d2b71e694d5743b5e1d4"
+        },
+        {
+          "id": 1,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 3,
+          "last": 3,
+          "value": "2",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "wal": "6d0f00909523c1d22178ebdb1d06355353c1144187de22471b5efaa36b0fe377",
+          "prefix": "13540e6e00372a6c075466b8cf3caec5f72fecd4ff6d099fd4e99bf8754d34a5",
+          "state": "982e45c84c7fa91e26f30912a76544db93eba318c5b9d2b71e694d5743b5e1d4"
+        },
+        {
+          "id": 2,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 3,
+          "last": 3,
+          "value": "2",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "wal": "79afff37d2bad744d0596eb481f0af0345846419c1938c25315d2b0222dcb25d",
+          "prefix": "13540e6e00372a6c075466b8cf3caec5f72fecd4ff6d099fd4e99bf8754d34a5",
+          "state": "982e45c84c7fa91e26f30912a76544db93eba318c5b9d2b71e694d5743b5e1d4"
+        }
+      ]
+    },
+    {
+      "kind": "offline",
+      "label": "The acknowledged writer exits",
+      "ms": 1853.454,
+      "leader": null,
+      "acknowledged": true,
+      "request": null,
+      "reply": null,
+      "nodes": [
+        {
+          "id": 0,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 3,
+          "last": 3,
+          "value": "2",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "wal": "6d0f00909523c1d22178ebdb1d06355353c1144187de22471b5efaa36b0fe377",
+          "prefix": "13540e6e00372a6c075466b8cf3caec5f72fecd4ff6d099fd4e99bf8754d34a5",
+          "state": "982e45c84c7fa91e26f30912a76544db93eba318c5b9d2b71e694d5743b5e1d4"
+        },
+        {
+          "id": 1,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 3,
+          "last": 3,
+          "value": "2",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "wal": "6d0f00909523c1d22178ebdb1d06355353c1144187de22471b5efaa36b0fe377",
+          "prefix": "13540e6e00372a6c075466b8cf3caec5f72fecd4ff6d099fd4e99bf8754d34a5",
+          "state": "982e45c84c7fa91e26f30912a76544db93eba318c5b9d2b71e694d5743b5e1d4"
+        },
+        {
+          "id": 2,
+          "role": "offline",
+          "up": false,
+          "isolated": false,
+          "term": 1,
+          "commit": 3,
+          "last": 3,
+          "value": "2",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "wal": "79afff37d2bad744d0596eb481f0af0345846419c1938c25315d2b0222dcb25d",
+          "prefix": "13540e6e00372a6c075466b8cf3caec5f72fecd4ff6d099fd4e99bf8754d34a5",
+          "state": "982e45c84c7fa91e26f30912a76544db93eba318c5b9d2b71e694d5743b5e1d4"
+        }
+      ]
+    },
+    {
+      "kind": "successor",
+      "label": "The two surviving members elect a successor",
+      "ms": 2444.734,
+      "leader": 1,
+      "acknowledged": true,
+      "request": null,
+      "reply": null,
+      "nodes": [
+        {
+          "id": 0,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 4,
+          "last": 4,
+          "value": "2",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            }
+          ],
+          "wal": "1e768e1e5439de036c6492d080f1e8b9039881208a20a5f76aee116c0d8a9faa",
+          "prefix": "647fc49efadb54aed13fe0cd57ba972c92cd52ebeacd59c816d609cd7c14c0f5",
+          "state": "982e45c84c7fa91e26f30912a76544db93eba318c5b9d2b71e694d5743b5e1d4"
+        },
+        {
+          "id": 1,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 4,
+          "last": 4,
+          "value": "2",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            }
+          ],
+          "wal": "3eb41314df02292bc067c68dc548cbeb44f46cbdf9e77e34c41a3cafedf0f046",
+          "prefix": "647fc49efadb54aed13fe0cd57ba972c92cd52ebeacd59c816d609cd7c14c0f5",
+          "state": "982e45c84c7fa91e26f30912a76544db93eba318c5b9d2b71e694d5743b5e1d4"
+        },
+        {
+          "id": 2,
+          "role": "offline",
+          "up": false,
+          "isolated": false,
+          "term": 1,
+          "commit": 3,
+          "last": 3,
+          "value": "2",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "wal": "79afff37d2bad744d0596eb481f0af0345846419c1938c25315d2b0222dcb25d",
+          "prefix": "13540e6e00372a6c075466b8cf3caec5f72fecd4ff6d099fd4e99bf8754d34a5",
+          "state": "982e45c84c7fa91e26f30912a76544db93eba318c5b9d2b71e694d5743b5e1d4"
+        }
+      ]
+    },
+    {
+      "kind": "read",
+      "label": "A fresh read returns the acknowledged value",
+      "ms": 2465.993,
+      "leader": 1,
+      "acknowledged": true,
+      "request": {
+        "id": "recovery-read",
+        "op": "get",
+        "key": "cart:42",
+        "value": ""
+      },
+      "reply": {
+        "ok": true,
+        "found": true,
+        "value": "2"
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 5,
+          "last": 5,
+          "value": "2",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "wal": "7c6a433932bb54b07b43af56e8bbf835e752712179952f23ca225af2ddbd99f7",
+          "prefix": "b3eec4506777d90bf395a8d9b4e23763b1d904638de6042e4e0bc7e53441419c",
+          "state": "982e45c84c7fa91e26f30912a76544db93eba318c5b9d2b71e694d5743b5e1d4"
+        },
+        {
+          "id": 1,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 5,
+          "last": 5,
+          "value": "2",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "wal": "8f236bcdfb045fdb1216bcf9b9003fa93d5e69d455b27fb6f036f82e5e15e7cb",
+          "prefix": "b3eec4506777d90bf395a8d9b4e23763b1d904638de6042e4e0bc7e53441419c",
+          "state": "982e45c84c7fa91e26f30912a76544db93eba318c5b9d2b71e694d5743b5e1d4"
+        },
+        {
+          "id": 2,
+          "role": "offline",
+          "up": false,
+          "isolated": false,
+          "term": 1,
+          "commit": 3,
+          "last": 3,
+          "value": "2",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "wal": "79afff37d2bad744d0596eb481f0af0345846419c1938c25315d2b0222dcb25d",
+          "prefix": "13540e6e00372a6c075466b8cf3caec5f72fecd4ff6d099fd4e99bf8754d34a5",
+          "state": "982e45c84c7fa91e26f30912a76544db93eba318c5b9d2b71e694d5743b5e1d4"
+        }
+      ]
+    },
+    {
+      "kind": "rejoined",
+      "label": "The restarted replica catches up",
+      "ms": 2553.914,
+      "leader": 1,
+      "acknowledged": true,
+      "request": null,
+      "reply": null,
+      "nodes": [
+        {
+          "id": 0,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 5,
+          "last": 5,
+          "value": "2",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "wal": "7c6a433932bb54b07b43af56e8bbf835e752712179952f23ca225af2ddbd99f7",
+          "prefix": "b3eec4506777d90bf395a8d9b4e23763b1d904638de6042e4e0bc7e53441419c",
+          "state": "982e45c84c7fa91e26f30912a76544db93eba318c5b9d2b71e694d5743b5e1d4"
+        },
+        {
+          "id": 1,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 5,
+          "last": 5,
+          "value": "2",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "wal": "8f236bcdfb045fdb1216bcf9b9003fa93d5e69d455b27fb6f036f82e5e15e7cb",
+          "prefix": "b3eec4506777d90bf395a8d9b4e23763b1d904638de6042e4e0bc7e53441419c",
+          "state": "982e45c84c7fa91e26f30912a76544db93eba318c5b9d2b71e694d5743b5e1d4"
+        },
+        {
+          "id": 2,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 5,
+          "last": 5,
+          "value": "2",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "wal": "944be9088351143d2babb1cfe2573828f810e5a4ebfc06fec4f9da6e5999fa99",
+          "prefix": "b3eec4506777d90bf395a8d9b4e23763b1d904638de6042e4e0bc7e53441419c",
+          "state": "982e45c84c7fa91e26f30912a76544db93eba318c5b9d2b71e694d5743b5e1d4"
+        }
+      ]
+    },
+    {
+      "kind": "newer",
+      "label": "A later write advances the value",
+      "ms": 2580.866,
+      "leader": 1,
+      "acknowledged": true,
+      "request": {
+        "id": "write-3",
+        "op": "put",
+        "key": "cart:42",
+        "value": "3"
+      },
+      "reply": {
+        "ok": true
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 6,
+          "last": 6,
+          "value": "3",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "3"
+                }
+              ]
+            }
+          ],
+          "wal": "f007ba2c83708dda789e9bb95386f7cf9b101027463c77548f8a663bf2a1720a",
+          "prefix": "4365abe49b41c6616f55797957d34df1bdea0028fea93e8ef55b477f1b6c51d3",
+          "state": "f539ed0e20dc42932b0cf5a62ce370ccf670c510ac31fd1d903d61aaf702ea30"
+        },
+        {
+          "id": 1,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 6,
+          "last": 6,
+          "value": "3",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "3"
+                }
+              ]
+            }
+          ],
+          "wal": "89b0d414647fee957f7f5c32a3d16bb59c30a82c24636ecc0b2205cd83053ae1",
+          "prefix": "4365abe49b41c6616f55797957d34df1bdea0028fea93e8ef55b477f1b6c51d3",
+          "state": "f539ed0e20dc42932b0cf5a62ce370ccf670c510ac31fd1d903d61aaf702ea30"
+        },
+        {
+          "id": 2,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 6,
+          "last": 6,
+          "value": "3",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "3"
+                }
+              ]
+            }
+          ],
+          "wal": "b7b8359ce31ddd2c48fd1cee5d824e7658b48278d2d98dec468b1cbe2360f54d",
+          "prefix": "4365abe49b41c6616f55797957d34df1bdea0028fea93e8ef55b477f1b6c51d3",
+          "state": "f539ed0e20dc42932b0cf5a62ce370ccf670c510ac31fd1d903d61aaf702ea30"
+        }
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "label": "Replaying the earlier write preserves the newer value",
+      "ms": 2586.539,
+      "leader": 1,
+      "acknowledged": true,
+      "request": {
+        "id": "write-2",
+        "op": "put",
+        "key": "cart:42",
+        "value": "2"
+      },
+      "reply": {
+        "ok": true
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 6,
+          "last": 6,
+          "value": "3",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "3"
+                }
+              ]
+            }
+          ],
+          "wal": "f007ba2c83708dda789e9bb95386f7cf9b101027463c77548f8a663bf2a1720a",
+          "prefix": "4365abe49b41c6616f55797957d34df1bdea0028fea93e8ef55b477f1b6c51d3",
+          "state": "f539ed0e20dc42932b0cf5a62ce370ccf670c510ac31fd1d903d61aaf702ea30"
+        },
+        {
+          "id": 1,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 6,
+          "last": 6,
+          "value": "3",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "3"
+                }
+              ]
+            }
+          ],
+          "wal": "89b0d414647fee957f7f5c32a3d16bb59c30a82c24636ecc0b2205cd83053ae1",
+          "prefix": "4365abe49b41c6616f55797957d34df1bdea0028fea93e8ef55b477f1b6c51d3",
+          "state": "f539ed0e20dc42932b0cf5a62ce370ccf670c510ac31fd1d903d61aaf702ea30"
+        },
+        {
+          "id": 2,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 6,
+          "last": 6,
+          "value": "3",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "3"
+                }
+              ]
+            }
+          ],
+          "wal": "b7b8359ce31ddd2c48fd1cee5d824e7658b48278d2d98dec468b1cbe2360f54d",
+          "prefix": "4365abe49b41c6616f55797957d34df1bdea0028fea93e8ef55b477f1b6c51d3",
+          "state": "f539ed0e20dc42932b0cf5a62ce370ccf670c510ac31fd1d903d61aaf702ea30"
+        }
+      ]
+    },
+    {
+      "kind": "duplicate_read",
+      "label": "A repeated read returns its original receipt",
+      "ms": 2591.503,
+      "leader": 1,
+      "acknowledged": true,
+      "request": {
+        "id": "recovery-read",
+        "op": "get",
+        "key": "cart:42",
+        "value": ""
+      },
+      "reply": {
+        "ok": true,
+        "found": true,
+        "value": "2"
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 6,
+          "last": 6,
+          "value": "3",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "3"
+                }
+              ]
+            }
+          ],
+          "wal": "f007ba2c83708dda789e9bb95386f7cf9b101027463c77548f8a663bf2a1720a",
+          "prefix": "4365abe49b41c6616f55797957d34df1bdea0028fea93e8ef55b477f1b6c51d3",
+          "state": "f539ed0e20dc42932b0cf5a62ce370ccf670c510ac31fd1d903d61aaf702ea30"
+        },
+        {
+          "id": 1,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 6,
+          "last": 6,
+          "value": "3",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "3"
+                }
+              ]
+            }
+          ],
+          "wal": "89b0d414647fee957f7f5c32a3d16bb59c30a82c24636ecc0b2205cd83053ae1",
+          "prefix": "4365abe49b41c6616f55797957d34df1bdea0028fea93e8ef55b477f1b6c51d3",
+          "state": "f539ed0e20dc42932b0cf5a62ce370ccf670c510ac31fd1d903d61aaf702ea30"
+        },
+        {
+          "id": 2,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 6,
+          "last": 6,
+          "value": "3",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "3"
+                }
+              ]
+            }
+          ],
+          "wal": "b7b8359ce31ddd2c48fd1cee5d824e7658b48278d2d98dec468b1cbe2360f54d",
+          "prefix": "4365abe49b41c6616f55797957d34df1bdea0028fea93e8ef55b477f1b6c51d3",
+          "state": "f539ed0e20dc42932b0cf5a62ce370ccf670c510ac31fd1d903d61aaf702ea30"
+        }
+      ]
+    },
+    {
+      "kind": "conflict",
+      "label": "The same ID with another payload is rejected",
+      "ms": 2594.551,
+      "leader": 1,
+      "acknowledged": true,
+      "request": {
+        "id": "write-2",
+        "op": "put",
+        "key": "cart:42",
+        "value": "1"
+      },
+      "reply": {
+        "ok": false,
+        "error": "request id reused"
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 6,
+          "last": 6,
+          "value": "3",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "3"
+                }
+              ]
+            }
+          ],
+          "wal": "f007ba2c83708dda789e9bb95386f7cf9b101027463c77548f8a663bf2a1720a",
+          "prefix": "4365abe49b41c6616f55797957d34df1bdea0028fea93e8ef55b477f1b6c51d3",
+          "state": "f539ed0e20dc42932b0cf5a62ce370ccf670c510ac31fd1d903d61aaf702ea30"
+        },
+        {
+          "id": 1,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 6,
+          "last": 6,
+          "value": "3",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "3"
+                }
+              ]
+            }
+          ],
+          "wal": "89b0d414647fee957f7f5c32a3d16bb59c30a82c24636ecc0b2205cd83053ae1",
+          "prefix": "4365abe49b41c6616f55797957d34df1bdea0028fea93e8ef55b477f1b6c51d3",
+          "state": "f539ed0e20dc42932b0cf5a62ce370ccf670c510ac31fd1d903d61aaf702ea30"
+        },
+        {
+          "id": 2,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 6,
+          "last": 6,
+          "value": "3",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "3"
+                }
+              ]
+            }
+          ],
+          "wal": "b7b8359ce31ddd2c48fd1cee5d824e7658b48278d2d98dec468b1cbe2360f54d",
+          "prefix": "4365abe49b41c6616f55797957d34df1bdea0028fea93e8ef55b477f1b6c51d3",
+          "state": "f539ed0e20dc42932b0cf5a62ce370ccf670c510ac31fd1d903d61aaf702ea30"
+        }
+      ]
+    },
+    {
+      "kind": "final",
+      "label": "A new read confirms the latest value on a converged cluster",
+      "ms": 2623.44,
+      "leader": 1,
+      "acknowledged": true,
+      "request": {
+        "id": "fresh-read",
+        "op": "get",
+        "key": "cart:42",
+        "value": ""
+      },
+      "reply": {
+        "ok": true,
+        "found": true,
+        "value": "3"
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 7,
+          "last": 7,
+          "value": "3",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "3"
+                }
+              ]
+            },
+            {
+              "index": 7,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "fresh-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "wal": "b746958192539d9cb70b791e9bcad56d325edec93a9cc234579ff75cf581cc89",
+          "prefix": "d5921dcd9a85ff98da3f10e0f7d2325b6aac34f3216c5959b09c255d8b5a69a0",
+          "state": "f539ed0e20dc42932b0cf5a62ce370ccf670c510ac31fd1d903d61aaf702ea30"
+        },
+        {
+          "id": 1,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 7,
+          "last": 7,
+          "value": "3",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "3"
+                }
+              ]
+            },
+            {
+              "index": 7,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "fresh-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "wal": "777551b784429b3f91d2d5028a798a4e703b81e1621cb228df24db53ba4413c0",
+          "prefix": "d5921dcd9a85ff98da3f10e0f7d2325b6aac34f3216c5959b09c255d8b5a69a0",
+          "state": "f539ed0e20dc42932b0cf5a62ce370ccf670c510ac31fd1d903d61aaf702ea30"
+        },
+        {
+          "id": 2,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 2,
+          "commit": 7,
+          "last": 7,
+          "value": "3",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 2,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 5,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "cart:42",
+                  "value": "3"
+                }
+              ]
+            },
+            {
+              "index": 7,
+              "term": 2,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "fresh-read",
+                  "op": "get",
+                  "key": "cart:42",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "wal": "3a228268d2d8ab7d8888b1c85cc902301efb9a826fea25c0bc161545d4166225",
+          "prefix": "d5921dcd9a85ff98da3f10e0f7d2325b6aac34f3216c5959b09c255d8b5a69a0",
+          "state": "f539ed0e20dc42932b0cf5a62ce370ccf670c510ac31fd1d903d61aaf702ea30"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "history": "5 operations: Ok",
+    "staleControl": "Illegal (5 operations)",
+    "journals": 3,
+    "digest": "d5921dcd9a85ff98da3f10e0f7d2325b6aac34f3216c5959b09c255d8b5a69a0",
+    "state": "f539ed0e20dc42932b0cf5a62ce370ccf670c510ac31fd1d903d61aaf702ea30",
+    "duplicateSafe": true,
+    "conflictRejected": true,
+    "readBack": "2",
+    "finalValue": "3"
+  }
+}

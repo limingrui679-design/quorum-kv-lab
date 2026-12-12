@@ -1,0 +1,2188 @@
+{
+  "id": "follower_exit-order",
+  "scenario": "follower_exit",
+  "key": "order:17",
+  "initial": "queued",
+  "value": "paid",
+  "newer": "shipped",
+  "initialLeader": 0,
+  "target": 1,
+  "events": [
+    {
+      "kind": "elected",
+      "label": "A leader wins the first election",
+      "ms": 478.144,
+      "leader": 0,
+      "acknowledged": false,
+      "request": null,
+      "reply": null,
+      "nodes": [
+        {
+          "id": 0,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 1,
+          "last": 1,
+          "value": null,
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            }
+          ],
+          "wal": "65a67d964ef1c5f264c049fd5f02d4f4d68a2afb7bcfec6f441f2b073abe1049",
+          "prefix": "c4aee727f36a69673ea6ca7a9f9d1f1745e05555531ef40f25c9a3b4b7dd9e6b",
+          "state": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        {
+          "id": 1,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 1,
+          "last": 1,
+          "value": null,
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            }
+          ],
+          "wal": "5f2a0c7d7dbcfee047b75a9c1ab57b330debc8dfe490be433ffaa03089dc52a1",
+          "prefix": "c4aee727f36a69673ea6ca7a9f9d1f1745e05555531ef40f25c9a3b4b7dd9e6b",
+          "state": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        {
+          "id": 2,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 1,
+          "last": 1,
+          "value": null,
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            }
+          ],
+          "wal": "5f2a0c7d7dbcfee047b75a9c1ab57b330debc8dfe490be433ffaa03089dc52a1",
+          "prefix": "c4aee727f36a69673ea6ca7a9f9d1f1745e05555531ef40f25c9a3b4b7dd9e6b",
+          "state": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        }
+      ]
+    },
+    {
+      "kind": "seed",
+      "label": "All three journals hold the starting value",
+      "ms": 498.499,
+      "leader": 0,
+      "acknowledged": false,
+      "request": {
+        "id": "write-1",
+        "op": "put",
+        "key": "order:17",
+        "value": "queued"
+      },
+      "reply": {
+        "ok": true
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 2,
+          "last": 2,
+          "value": "queued",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            }
+          ],
+          "wal": "33d991dc8304cd546ea725053a62b34f8896162aba90d4b780d4f7e1f3464644",
+          "prefix": "df7690b51e733e42ef8a1d1e8057e1f6408b0fa94227b287b9192037192fc97f",
+          "state": "f36edc47dd11c37a5d211a56ac14de1487e3b947d9cefff5b62f0536b8c2e505"
+        },
+        {
+          "id": 1,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 2,
+          "last": 2,
+          "value": "queued",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            }
+          ],
+          "wal": "9c594b5d5e9b3525fe6a8e7a6b232508b56cf1c93ee9d2d4a51eeec10f21d046",
+          "prefix": "df7690b51e733e42ef8a1d1e8057e1f6408b0fa94227b287b9192037192fc97f",
+          "state": "f36edc47dd11c37a5d211a56ac14de1487e3b947d9cefff5b62f0536b8c2e505"
+        },
+        {
+          "id": 2,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 2,
+          "last": 2,
+          "value": "queued",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            }
+          ],
+          "wal": "9c594b5d5e9b3525fe6a8e7a6b232508b56cf1c93ee9d2d4a51eeec10f21d046",
+          "prefix": "df7690b51e733e42ef8a1d1e8057e1f6408b0fa94227b287b9192037192fc97f",
+          "state": "f36edc47dd11c37a5d211a56ac14de1487e3b947d9cefff5b62f0536b8c2e505"
+        }
+      ]
+    },
+    {
+      "kind": "offline",
+      "label": "One follower stops before the write",
+      "ms": 500.539,
+      "leader": 0,
+      "acknowledged": false,
+      "request": null,
+      "reply": null,
+      "nodes": [
+        {
+          "id": 0,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 2,
+          "last": 2,
+          "value": "queued",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            }
+          ],
+          "wal": "33d991dc8304cd546ea725053a62b34f8896162aba90d4b780d4f7e1f3464644",
+          "prefix": "df7690b51e733e42ef8a1d1e8057e1f6408b0fa94227b287b9192037192fc97f",
+          "state": "f36edc47dd11c37a5d211a56ac14de1487e3b947d9cefff5b62f0536b8c2e505"
+        },
+        {
+          "id": 1,
+          "role": "offline",
+          "up": false,
+          "isolated": false,
+          "term": 1,
+          "commit": 2,
+          "last": 2,
+          "value": "queued",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            }
+          ],
+          "wal": "9c594b5d5e9b3525fe6a8e7a6b232508b56cf1c93ee9d2d4a51eeec10f21d046",
+          "prefix": "df7690b51e733e42ef8a1d1e8057e1f6408b0fa94227b287b9192037192fc97f",
+          "state": "f36edc47dd11c37a5d211a56ac14de1487e3b947d9cefff5b62f0536b8c2e505"
+        },
+        {
+          "id": 2,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 2,
+          "last": 2,
+          "value": "queued",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            }
+          ],
+          "wal": "9c594b5d5e9b3525fe6a8e7a6b232508b56cf1c93ee9d2d4a51eeec10f21d046",
+          "prefix": "df7690b51e733e42ef8a1d1e8057e1f6408b0fa94227b287b9192037192fc97f",
+          "state": "f36edc47dd11c37a5d211a56ac14de1487e3b947d9cefff5b62f0536b8c2e505"
+        }
+      ]
+    },
+    {
+      "kind": "submitted",
+      "label": "The client submits the new value",
+      "ms": 501.158,
+      "leader": 0,
+      "acknowledged": false,
+      "request": {
+        "id": "write-2",
+        "op": "put",
+        "key": "order:17",
+        "value": "paid"
+      },
+      "reply": null,
+      "nodes": [
+        {
+          "id": 0,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 2,
+          "last": 2,
+          "value": "queued",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            }
+          ],
+          "wal": "33d991dc8304cd546ea725053a62b34f8896162aba90d4b780d4f7e1f3464644",
+          "prefix": "df7690b51e733e42ef8a1d1e8057e1f6408b0fa94227b287b9192037192fc97f",
+          "state": "f36edc47dd11c37a5d211a56ac14de1487e3b947d9cefff5b62f0536b8c2e505"
+        },
+        {
+          "id": 1,
+          "role": "offline",
+          "up": false,
+          "isolated": false,
+          "term": 1,
+          "commit": 2,
+          "last": 2,
+          "value": "queued",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            }
+          ],
+          "wal": "9c594b5d5e9b3525fe6a8e7a6b232508b56cf1c93ee9d2d4a51eeec10f21d046",
+          "prefix": "df7690b51e733e42ef8a1d1e8057e1f6408b0fa94227b287b9192037192fc97f",
+          "state": "f36edc47dd11c37a5d211a56ac14de1487e3b947d9cefff5b62f0536b8c2e505"
+        },
+        {
+          "id": 2,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 2,
+          "last": 2,
+          "value": "queued",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            }
+          ],
+          "wal": "9c594b5d5e9b3525fe6a8e7a6b232508b56cf1c93ee9d2d4a51eeec10f21d046",
+          "prefix": "df7690b51e733e42ef8a1d1e8057e1f6408b0fa94227b287b9192037192fc97f",
+          "state": "f36edc47dd11c37a5d211a56ac14de1487e3b947d9cefff5b62f0536b8c2e505"
+        }
+      ]
+    },
+    {
+      "kind": "ack",
+      "label": "The client receives a successful write reply",
+      "ms": 515.012,
+      "leader": 0,
+      "acknowledged": true,
+      "request": {
+        "id": "write-2",
+        "op": "put",
+        "key": "order:17",
+        "value": "paid"
+      },
+      "reply": {
+        "ok": true
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 3,
+          "last": 3,
+          "value": "paid",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            }
+          ],
+          "wal": "f3bf82a34cb6333fa12b1a4a734a26b05507f83972b76d6950509eb97cead387",
+          "prefix": "d6469a26fefd91ca52bdb33ca4d6c7c181ce2e846175c6c2093cea76c089a77f",
+          "state": "cc8631da4b88b66956bd76193aff1b9354d97d83516d2dc76bddc6d0f510b29b"
+        },
+        {
+          "id": 1,
+          "role": "offline",
+          "up": false,
+          "isolated": false,
+          "term": 1,
+          "commit": 2,
+          "last": 2,
+          "value": "queued",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            }
+          ],
+          "wal": "9c594b5d5e9b3525fe6a8e7a6b232508b56cf1c93ee9d2d4a51eeec10f21d046",
+          "prefix": "df7690b51e733e42ef8a1d1e8057e1f6408b0fa94227b287b9192037192fc97f",
+          "state": "f36edc47dd11c37a5d211a56ac14de1487e3b947d9cefff5b62f0536b8c2e505"
+        },
+        {
+          "id": 2,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 3,
+          "last": 3,
+          "value": "paid",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            }
+          ],
+          "wal": "bd92b19ab1316ff7b00b9cd2ab5a95a9f011563b23ae608d23e368b386a8d8a3",
+          "prefix": "d6469a26fefd91ca52bdb33ca4d6c7c181ce2e846175c6c2093cea76c089a77f",
+          "state": "cc8631da4b88b66956bd76193aff1b9354d97d83516d2dc76bddc6d0f510b29b"
+        }
+      ]
+    },
+    {
+      "kind": "read",
+      "label": "A fresh read returns the acknowledged value",
+      "ms": 528.85,
+      "leader": 0,
+      "acknowledged": true,
+      "request": {
+        "id": "recovery-read",
+        "op": "get",
+        "key": "order:17",
+        "value": ""
+      },
+      "reply": {
+        "ok": true,
+        "found": true,
+        "value": "paid"
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 4,
+          "last": 4,
+          "value": "paid",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "wal": "1c14eeb6c87f32abe4bfdc335833abbebeaca9533815a62988d921e156897f98",
+          "prefix": "7b410f2e3a8bbdac1b4b5191d7dde07996cf2760e16b37cc5a7cd403de051e76",
+          "state": "cc8631da4b88b66956bd76193aff1b9354d97d83516d2dc76bddc6d0f510b29b"
+        },
+        {
+          "id": 1,
+          "role": "offline",
+          "up": false,
+          "isolated": false,
+          "term": 1,
+          "commit": 2,
+          "last": 2,
+          "value": "queued",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            }
+          ],
+          "wal": "9c594b5d5e9b3525fe6a8e7a6b232508b56cf1c93ee9d2d4a51eeec10f21d046",
+          "prefix": "df7690b51e733e42ef8a1d1e8057e1f6408b0fa94227b287b9192037192fc97f",
+          "state": "f36edc47dd11c37a5d211a56ac14de1487e3b947d9cefff5b62f0536b8c2e505"
+        },
+        {
+          "id": 2,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 4,
+          "last": 4,
+          "value": "paid",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "wal": "33fb2c730ea286a6ca3818cd3a2319cb254a3a52dfed9b2b6d06e3f567fcbaf9",
+          "prefix": "7b410f2e3a8bbdac1b4b5191d7dde07996cf2760e16b37cc5a7cd403de051e76",
+          "state": "cc8631da4b88b66956bd76193aff1b9354d97d83516d2dc76bddc6d0f510b29b"
+        }
+      ]
+    },
+    {
+      "kind": "rejoined",
+      "label": "The restarted replica catches up",
+      "ms": 610.885,
+      "leader": 0,
+      "acknowledged": true,
+      "request": null,
+      "reply": null,
+      "nodes": [
+        {
+          "id": 0,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 4,
+          "last": 4,
+          "value": "paid",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "wal": "1c14eeb6c87f32abe4bfdc335833abbebeaca9533815a62988d921e156897f98",
+          "prefix": "7b410f2e3a8bbdac1b4b5191d7dde07996cf2760e16b37cc5a7cd403de051e76",
+          "state": "cc8631da4b88b66956bd76193aff1b9354d97d83516d2dc76bddc6d0f510b29b"
+        },
+        {
+          "id": 1,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 4,
+          "last": 4,
+          "value": "paid",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "wal": "ba48c489921cebdccb47300aa3bdddcb2b0013e91292c5ec580bab84b605b51a",
+          "prefix": "7b410f2e3a8bbdac1b4b5191d7dde07996cf2760e16b37cc5a7cd403de051e76",
+          "state": "cc8631da4b88b66956bd76193aff1b9354d97d83516d2dc76bddc6d0f510b29b"
+        },
+        {
+          "id": 2,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 4,
+          "last": 4,
+          "value": "paid",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "wal": "33fb2c730ea286a6ca3818cd3a2319cb254a3a52dfed9b2b6d06e3f567fcbaf9",
+          "prefix": "7b410f2e3a8bbdac1b4b5191d7dde07996cf2760e16b37cc5a7cd403de051e76",
+          "state": "cc8631da4b88b66956bd76193aff1b9354d97d83516d2dc76bddc6d0f510b29b"
+        }
+      ]
+    },
+    {
+      "kind": "newer",
+      "label": "A later write advances the value",
+      "ms": 637.377,
+      "leader": 0,
+      "acknowledged": true,
+      "request": {
+        "id": "write-3",
+        "op": "put",
+        "key": "order:17",
+        "value": "shipped"
+      },
+      "reply": {
+        "ok": true
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 5,
+          "last": 5,
+          "value": "shipped",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "shipped"
+                }
+              ]
+            }
+          ],
+          "wal": "c02daf98bfc3d2d6c58b86daa5df97140b7c97e9040a054ffc7892dc6382c2d4",
+          "prefix": "18d4df84ff52901ddf72a1c9bb7d1913203b2a50c74dc8e3142ec13fba2d18ee",
+          "state": "bfc58ab31a2fec309355c407f07b7e653e874a7a298f7c53776f5e0a36d71c5a"
+        },
+        {
+          "id": 1,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 5,
+          "last": 5,
+          "value": "shipped",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "shipped"
+                }
+              ]
+            }
+          ],
+          "wal": "c78cfcb51bab074628ce766c483ae2c83ffb3702123f2b1848dc9263f8aff5a0",
+          "prefix": "18d4df84ff52901ddf72a1c9bb7d1913203b2a50c74dc8e3142ec13fba2d18ee",
+          "state": "bfc58ab31a2fec309355c407f07b7e653e874a7a298f7c53776f5e0a36d71c5a"
+        },
+        {
+          "id": 2,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 5,
+          "last": 5,
+          "value": "shipped",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "shipped"
+                }
+              ]
+            }
+          ],
+          "wal": "4c516b0a9a47c0c67305cbddd10ab45984ddc0c4517c1e0684151ca59a28db8f",
+          "prefix": "18d4df84ff52901ddf72a1c9bb7d1913203b2a50c74dc8e3142ec13fba2d18ee",
+          "state": "bfc58ab31a2fec309355c407f07b7e653e874a7a298f7c53776f5e0a36d71c5a"
+        }
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "label": "Replaying the earlier write preserves the newer value",
+      "ms": 639.024,
+      "leader": 0,
+      "acknowledged": true,
+      "request": {
+        "id": "write-2",
+        "op": "put",
+        "key": "order:17",
+        "value": "paid"
+      },
+      "reply": {
+        "ok": true
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 5,
+          "last": 5,
+          "value": "shipped",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "shipped"
+                }
+              ]
+            }
+          ],
+          "wal": "c02daf98bfc3d2d6c58b86daa5df97140b7c97e9040a054ffc7892dc6382c2d4",
+          "prefix": "18d4df84ff52901ddf72a1c9bb7d1913203b2a50c74dc8e3142ec13fba2d18ee",
+          "state": "bfc58ab31a2fec309355c407f07b7e653e874a7a298f7c53776f5e0a36d71c5a"
+        },
+        {
+          "id": 1,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 5,
+          "last": 5,
+          "value": "shipped",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "shipped"
+                }
+              ]
+            }
+          ],
+          "wal": "c78cfcb51bab074628ce766c483ae2c83ffb3702123f2b1848dc9263f8aff5a0",
+          "prefix": "18d4df84ff52901ddf72a1c9bb7d1913203b2a50c74dc8e3142ec13fba2d18ee",
+          "state": "bfc58ab31a2fec309355c407f07b7e653e874a7a298f7c53776f5e0a36d71c5a"
+        },
+        {
+          "id": 2,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 5,
+          "last": 5,
+          "value": "shipped",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "shipped"
+                }
+              ]
+            }
+          ],
+          "wal": "4c516b0a9a47c0c67305cbddd10ab45984ddc0c4517c1e0684151ca59a28db8f",
+          "prefix": "18d4df84ff52901ddf72a1c9bb7d1913203b2a50c74dc8e3142ec13fba2d18ee",
+          "state": "bfc58ab31a2fec309355c407f07b7e653e874a7a298f7c53776f5e0a36d71c5a"
+        }
+      ]
+    },
+    {
+      "kind": "duplicate_read",
+      "label": "A repeated read returns its original receipt",
+      "ms": 640.23,
+      "leader": 0,
+      "acknowledged": true,
+      "request": {
+        "id": "recovery-read",
+        "op": "get",
+        "key": "order:17",
+        "value": ""
+      },
+      "reply": {
+        "ok": true,
+        "found": true,
+        "value": "paid"
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 5,
+          "last": 5,
+          "value": "shipped",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "shipped"
+                }
+              ]
+            }
+          ],
+          "wal": "c02daf98bfc3d2d6c58b86daa5df97140b7c97e9040a054ffc7892dc6382c2d4",
+          "prefix": "18d4df84ff52901ddf72a1c9bb7d1913203b2a50c74dc8e3142ec13fba2d18ee",
+          "state": "bfc58ab31a2fec309355c407f07b7e653e874a7a298f7c53776f5e0a36d71c5a"
+        },
+        {
+          "id": 1,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 5,
+          "last": 5,
+          "value": "shipped",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "shipped"
+                }
+              ]
+            }
+          ],
+          "wal": "c78cfcb51bab074628ce766c483ae2c83ffb3702123f2b1848dc9263f8aff5a0",
+          "prefix": "18d4df84ff52901ddf72a1c9bb7d1913203b2a50c74dc8e3142ec13fba2d18ee",
+          "state": "bfc58ab31a2fec309355c407f07b7e653e874a7a298f7c53776f5e0a36d71c5a"
+        },
+        {
+          "id": 2,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 5,
+          "last": 5,
+          "value": "shipped",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "shipped"
+                }
+              ]
+            }
+          ],
+          "wal": "4c516b0a9a47c0c67305cbddd10ab45984ddc0c4517c1e0684151ca59a28db8f",
+          "prefix": "18d4df84ff52901ddf72a1c9bb7d1913203b2a50c74dc8e3142ec13fba2d18ee",
+          "state": "bfc58ab31a2fec309355c407f07b7e653e874a7a298f7c53776f5e0a36d71c5a"
+        }
+      ]
+    },
+    {
+      "kind": "conflict",
+      "label": "The same ID with another payload is rejected",
+      "ms": 641.736,
+      "leader": 0,
+      "acknowledged": true,
+      "request": {
+        "id": "write-2",
+        "op": "put",
+        "key": "order:17",
+        "value": "queued"
+      },
+      "reply": {
+        "ok": false,
+        "error": "request id reused"
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 5,
+          "last": 5,
+          "value": "shipped",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "shipped"
+                }
+              ]
+            }
+          ],
+          "wal": "c02daf98bfc3d2d6c58b86daa5df97140b7c97e9040a054ffc7892dc6382c2d4",
+          "prefix": "18d4df84ff52901ddf72a1c9bb7d1913203b2a50c74dc8e3142ec13fba2d18ee",
+          "state": "bfc58ab31a2fec309355c407f07b7e653e874a7a298f7c53776f5e0a36d71c5a"
+        },
+        {
+          "id": 1,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 5,
+          "last": 5,
+          "value": "shipped",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "shipped"
+                }
+              ]
+            }
+          ],
+          "wal": "c78cfcb51bab074628ce766c483ae2c83ffb3702123f2b1848dc9263f8aff5a0",
+          "prefix": "18d4df84ff52901ddf72a1c9bb7d1913203b2a50c74dc8e3142ec13fba2d18ee",
+          "state": "bfc58ab31a2fec309355c407f07b7e653e874a7a298f7c53776f5e0a36d71c5a"
+        },
+        {
+          "id": 2,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 5,
+          "last": 5,
+          "value": "shipped",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "shipped"
+                }
+              ]
+            }
+          ],
+          "wal": "4c516b0a9a47c0c67305cbddd10ab45984ddc0c4517c1e0684151ca59a28db8f",
+          "prefix": "18d4df84ff52901ddf72a1c9bb7d1913203b2a50c74dc8e3142ec13fba2d18ee",
+          "state": "bfc58ab31a2fec309355c407f07b7e653e874a7a298f7c53776f5e0a36d71c5a"
+        }
+      ]
+    },
+    {
+      "kind": "final",
+      "label": "A new read confirms the latest value on a converged cluster",
+      "ms": 666.684,
+      "leader": 0,
+      "acknowledged": true,
+      "request": {
+        "id": "fresh-read",
+        "op": "get",
+        "key": "order:17",
+        "value": ""
+      },
+      "reply": {
+        "ok": true,
+        "found": true,
+        "value": "shipped"
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "role": "leader",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 6,
+          "last": 6,
+          "value": "shipped",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "shipped"
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "fresh-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "wal": "3f1da8ccc395976f45c0c6b6457428245b27e8f52ee19611a4514975edd0180c",
+          "prefix": "18d05e11845c810055307e851249cf9b49b1ebc861136174802c8e2f5011395d",
+          "state": "bfc58ab31a2fec309355c407f07b7e653e874a7a298f7c53776f5e0a36d71c5a"
+        },
+        {
+          "id": 1,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 6,
+          "last": 6,
+          "value": "shipped",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "shipped"
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "fresh-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "wal": "70ab85b7f664f9f53d8f9cccb606a5911da3b45a1288894c3614d8d6ba39439d",
+          "prefix": "18d05e11845c810055307e851249cf9b49b1ebc861136174802c8e2f5011395d",
+          "state": "bfc58ab31a2fec309355c407f07b7e653e874a7a298f7c53776f5e0a36d71c5a"
+        },
+        {
+          "id": 2,
+          "role": "follower",
+          "up": true,
+          "isolated": false,
+          "term": 1,
+          "commit": 6,
+          "last": 6,
+          "value": "shipped",
+          "journal": [
+            {
+              "index": 1,
+              "term": 1,
+              "committed": true,
+              "commands": []
+            },
+            {
+              "index": 2,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-1",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "queued"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-2",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "paid"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "recovery-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "write-3",
+                  "op": "put",
+                  "key": "order:17",
+                  "value": "shipped"
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "term": 1,
+              "committed": true,
+              "commands": [
+                {
+                  "id": "fresh-read",
+                  "op": "get",
+                  "key": "order:17",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "wal": "12c7fa89799eeb50921056702cbb1d0523267cc47c6bf556211fe32a8ff7117d",
+          "prefix": "18d05e11845c810055307e851249cf9b49b1ebc861136174802c8e2f5011395d",
+          "state": "bfc58ab31a2fec309355c407f07b7e653e874a7a298f7c53776f5e0a36d71c5a"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "history": "5 operations: Ok",
+    "staleControl": "Illegal (5 operations)",
+    "journals": 3,
+    "digest": "18d05e11845c810055307e851249cf9b49b1ebc861136174802c8e2f5011395d",
+    "state": "bfc58ab31a2fec309355c407f07b7e653e874a7a298f7c53776f5e0a36d71c5a",
+    "duplicateSafe": true,
+    "conflictRejected": true,
+    "readBack": "paid",
+    "finalValue": "shipped"
+  }
+}

@@ -1,0 +1,73 @@
+# Quorum KV Lab · Interactive edition
+
+[Failure lab](https://quorum-kv.limingrui2.chatgpt.site/#lab)  ·  [Consistency](https://quorum-kv.limingrui2.chatgpt.site/#proof)  ·  [Batching](https://quorum-kv.limingrui2.chatgpt.site/#bench)
+
+Step through a replicated write during a partition. Inspect the journal, acknowledgement and recovery on each node.
+
+[![Failure lab · desktop screenshot](screens/desktop.png)](https://quorum-kv.limingrui2.chatgpt.site/#lab)
+
+## Try it
+
+Follow the partition trace to the fourth step. One replica has the entry and the client still lacks an acknowledgement. Advance until the client receives one, then inspect the conflict and compare the committed prefixes. Open the consistency check to examine the read history.
+
+The browser replays eight recorded branches from local three-process experiments. Fresh captures can follow different election schedules. The batch latency measurements come from a separate benchmark.
+
+<details>
+<summary>Mobile view</summary>
+
+<a href="https://quorum-kv.limingrui2.chatgpt.site/#lab"><img src="screens/mobile.png" alt="Failure lab on a phone" width="315"></a>
+
+</details>
+
+## Architecture
+
+```mermaid
+flowchart TD
+  A["Three Go processes on loopback"] --> B["Record fault branches and journals"]
+  B --> C["Check committed prefixes and histories"]
+  C --> D["Inspect recovery and batch deadlines"]
+  D --> E["Save locally, compare runs or export JSON"]
+```
+
+| Component | Responsibility |
+| --- | --- |
+| [Release manifest](release.json) | Maps each experiment to its research revision and records SHA-256 for every publicly served file. |
+| [Engine](public/quorum.js) | Runs the calculations used in the experiment. |
+| [Screen logic](public/app.js) | Maps input and scenario selections to the results shown on screen. |
+| [Browser controls](public/studio.js) | Handles navigation, reset, local run history, comparisons, source links and export. |
+| [Interaction tests](exercise.cjs) | Exercises this product’s controls and checks exported values. |
+
+Open the [entry view](https://quorum-kv.limingrui2.chatgpt.site/#lab) and change one setting. Use **Save** to keep a run in this browser, then **Compare** to inspect a second configuration. **Export report** downloads settings, results and research revisions. The header’s **GitHub** link follows the active experiment.
+
+## Verification
+
+The suite reads 318 journal observations across 106 snapshots, verifies 42 logical operations and rejects eight stale-history controls. The batching tests check 24 cells against measurements from 108,000 requests.
+
+[Algorithm checks](test.mjs) · [Technical notes](METHODS.md) · [Browser checks](browser.cjs) · [GitHub Actions](https://github.com/limingrui679-design/quorum-kv-lab/actions/workflows/product.yml)
+
+From the repository root, start the app with the Python standard library. Serve the public directory only.
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1 --directory product/public
+```
+
+Open [the local experiment](http://127.0.0.1:8080/#lab). The static site runs without an application server. For verification use Node.js 22 or later and Chrome in a separate terminal.
+
+```sh
+cd product
+npm test
+npm ci --ignore-scripts --no-audit --no-fund
+npm run test:browser
+```
+
+`npm test` works offline with the checked-in references. Browser tests launch a temporary loopback server, check five widths from 320 to 1,440 pixels and open each tab in a fresh 414-pixel context. They exercise exports, saved runs and repository links. The [workflow](../.github/workflows/product.yml) runs on pull requests and pushes to `main`. Run `npm run verify:live` after deployment to repeat the browser checks and compare every published file with this snapshot.
+
+## Rebuild the research inputs
+
+The full release is already in [public/](public/). To regenerate research data, run `python3 restore.py` from this directory in a clean working copy. It checks out the revisions below into the ignored `.inputs/` directory, using the local Git object store when possible. Additional repositories or missing revisions require access to GitHub.
+
+- [quorum-kv-lab at `c0ae26c1`](https://github.com/limingrui679-design/quorum-kv-lab/tree/c0ae26c1a89df81a8c9e8695017550ac196d4b86)
+
+Use a local Go toolchain and Python 3.10+. Follow [the capture sequence](METHODS.md#reproduction) beginning with `sh compile.sh`. A new capture produces new election times and journal hashes. Keep each capture together with its own test fixtures.
+
+Review any regenerated data and reference changes before running `npm run record`. Rerun both local checks before publishing the contents of `public/`. The checksum file identifies the release under test. Updating it does not publish a site.
