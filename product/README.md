@@ -79,3 +79,9 @@ Save a baseline in the relevant view, change one input and open **Compare**. Eac
 - **Was the write durable when the client heard back?** Save a step before acknowledgement, then advance the trace. Check which replicas committed the entry. A log copy alone cannot establish that a client saw a durable write.
 - **Can the checker reject an invalid read?** Inspect the recorded history and the stale-read control together. A valid ordering explains this recording. The deliberately invalid control tests whether the checker catches the violation.
 - **Does the batching choice survive a traffic shift?** Fix the cluster and vary the deadline. Follow the policy selected on early traffic into later traffic, then compare the loss against the best later policy.
+
+## Which missing writes would a test notice?
+
+Removing one write at a time reveals a blind spot. Only nine of 43,641 omissions contradict a later read. All nine repeat the same underlying observation.
+
+[Open the comparison](https://quorum-kv.limingrui2.chatgpt.site/?study=detection) · [Data and method](validation/README.md) · [Recomputed results](validation/results.json)

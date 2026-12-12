@@ -1,0 +1,77 @@
+{
+  "revision": "bff16859c5cbd85e15aacab7859ed3fe81debd16",
+  "source_operations": 6000,
+  "slices": {
+    "c012-early": {
+      "stale_rejected": 0,
+      "runs": 27,
+      "operations": 42012,
+      "key_histories": 40608,
+      "writes": 32751,
+      "omissions_rejected": 0,
+      "probed_rejected": 32751,
+      "reads": 7749,
+      "misses": 7533,
+      "seed_hits": 216,
+      "measured_hits": 0,
+      "flips_rejected": 7749
+    },
+    "c012-late": {
+      "stale_rejected": 9,
+      "runs": 9,
+      "operations": 14004,
+      "key_histories": 13527,
+      "writes": 10827,
+      "omissions_rejected": 9,
+      "probed_rejected": 10827,
+      "reads": 2673,
+      "misses": 2610,
+      "seed_hits": 54,
+      "measured_hits": 9,
+      "flips_rejected": 2673
+    },
+    "c017-early": {
+      "stale_rejected": 0,
+      "runs": 27,
+      "operations": 42012,
+      "key_histories": 29376,
+      "reads": 40473,
+      "misses": 34290,
+      "seed_hits": 6183,
+      "measured_hits": 0,
+      "flips_rejected": 40473,
+      "writes": 27,
+      "omissions_rejected": 0,
+      "probed_rejected": 27
+    },
+    "c017-late": {
+      "stale_rejected": 0,
+      "runs": 9,
+      "operations": 14004,
+      "key_histories": 10053,
+      "reads": 13464,
+      "misses": 11394,
+      "seed_hits": 2070,
+      "measured_hits": 0,
+      "flips_rejected": 13464,
+      "writes": 36,
+      "omissions_rejected": 0,
+      "probed_rejected": 36
+    }
+  },
+  "totals": {
+    "stale_rejected": 9,
+    "runs": 72,
+    "operations": 112032,
+    "key_histories": 93564,
+    "writes": 43641,
+    "omissions_rejected": 9,
+    "probed_rejected": 43641,
+    "reads": 64359,
+    "misses": 55827,
+    "seed_hits": 8523,
+    "measured_hits": 9,
+    "flips_rejected": 64359,
+    "omissions_undetected": 43632
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "name": "Quorum KV Lab",
+  "key": "quorum",
+  "ink": "#18505b",
+  "pale": "#e0f4ee",
+  "bg": "#0b2127",
+  "accent": "#7eefc2",
+  "headline": "Would a lost write be noticed?",
+  "context": "72 runs  /  recorded histories",
+  "cap": "Rejected mutations in trace replay",
+  "nav": "Fault injection",
+  "repo": "https://github.com/limingrui679-design/quorum-kv-lab/tree/main/product/validation",
+  "tag": "72 process runs · 108,000 measured operations",
+  "title": "Which missing writes would a test notice?",
+  "lead": "Removing one write at a time reveals a blind spot. Only nine of 43,641 omissions contradict a later read. All nine repeat the same underlying observation.",
+  "source": "Quorum KV Lab · recorded client histories · workloads C012 and C017",
+  "method": "Replay each key independently with the original setup. Flip each read, remove each measured write, and test the resulting trace in isolation. Also simulate one explicit read-back of the expected value after the write.",
+  "scope": "The input histories come from process runs. Mutations and added probes are synthetic counterfactuals. The results measure what these traces can detect under the checker, without establishing safety for arbitrary interleavings.",
+  "views": [
+    {
+      "id": "detection",
+      "label": "Detection",
+      "axis": "Mutations rejected by the checker",
+      "unit": "percent rejected",
+      "note": "Each row uses its own mutation count. Probed reads are hypothetical.",
+      "question": "Would a clean run catch data loss?",
+      "read": "Nearly every omission stays compatible with the recorded reads. A targeted read-back exposes the gap in this experiment. Running such probes against the actual system is a separate test.",
+      "rows": [
+        [
+          "Read flipped",
+          100.0,
+          null,
+          null,
+          "64,359 rejected / 64,359 trials"
+        ],
+        [
+          "Write removed",
+          0.02062280882656218,
+          null,
+          null,
+          "9 rejected / 43,641 trials"
+        ],
+        [
+          "With read-back",
+          100.0,
+          null,
+          null,
+          "43,641 rejected / 43,641 trials"
+        ]
+      ],
+      "goal": 99,
+      "step": 1,
+      "precision": 3,
+      "direction": "ge"
+    },
+    {
+      "id": "read-evidence",
+      "label": "Read evidence",
+      "axis": "Reads by value source",
+      "unit": "reads",
+      "note": "All measured reads, including repeated requests across runs.",
+      "question": "What do the successful reads prove?",
+      "read": "Most reads encounter an absent key. A preloaded value tests the starting state. Only the final group can directly witness a new write.",
+      "rows": [
+        [
+          "Absent key",
+          55827,
+          null,
+          null,
+          "86.743% of measured reads"
+        ],
+        [
+          "Preloaded",
+          8523,
+          null,
+          null,
+          "13.243% of measured reads"
+        ],
+        [
+          "New value",
+          9,
+          null,
+          null,
+          "0.014% of measured reads"
+        ]
+      ],
+      "goal": 1000,
+      "step": 100,
+      "precision": 0,
+      "direction": "ge"
+    },
+    {
+      "id": "workload-slices",
+      "label": "Workload slices",
+      "axis": "Missed write omissions",
+      "unit": "missed omissions",
+      "note": "Counts reflect the write volume in each workload and phase.",
+      "question": "Which traces need additional probes?",
+      "read": "The workload mix drives the apparent coverage. Inspect the volume of writes in each phase before interpreting the number that passed unnoticed.",
+      "rows": [
+        [
+          "C012-EARLY",
+          32751,
+          null,
+          null,
+          "32,751 writes · 27 runs"
+        ],
+        [
+          "C012-LATE",
+          10818,
+          null,
+          null,
+          "10,827 writes · 9 runs"
+        ],
+        [
+          "C017-EARLY",
+          27,
+          null,
+          null,
+          "27 writes · 27 runs"
+        ],
+        [
+          "C017-LATE",
+          36,
+          null,
+          null,
+          "36 writes · 9 runs"
+        ]
+      ],
+      "goal": 0,
+      "step": 1,
+      "precision": 0,
+      "direction": "le"
+    }
+  ]
+}

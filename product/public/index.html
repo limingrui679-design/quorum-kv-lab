@@ -11,15 +11,53 @@
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="./core.css" />
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./study.css" />
+    <meta name="theme-color" content="#0b2127" />
+    <meta property="og:site_name" content="Quorum KV Lab" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Quorum KV Lab · Would a lost write be noticed?" />
+    <meta
+      property="og:description"
+      content="Removing one write at a time reveals a blind spot. Only nine of 43,641 omissions contradict a later read. All nine repeat the same underlying observation."
+    />
+    <meta property="og:image" content="https://quorum-kv.limingrui2.chatgpt.site/og.png" />
+    <meta
+      property="og:image:alt"
+      content="Rejected mutations in trace replay. Removing one write at a time reveals a blind spot. Only nine of 43,641 omissions contradict a later read. All nine repeat the same underlying observation."
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body data-product="quorum">
     <a href="#work" class="skip">Skip to experiment</a>
     <header id="nav"></header>
     <main id="work" tabindex="-1"><p role="status">Loading the experiment…</p></main>
+    <section class="study-shelf" aria-labelledby="study-entry">
+      <img
+        loading="lazy"
+        width="1200"
+        height="630"
+        src="/og.png"
+        alt="Rejected mutations in trace replay. Removing one write at a time reveals a blind spot. Only nine of 43,641 omissions contradict a later read. All nine repeat the same underlying observation."
+      />
+      <div>
+        <span class="study-kicker">72 process runs · 108,000 measured operations</span>
+        <h2 id="study-entry">Which missing writes would a test notice?</h2>
+        <p>
+          Removing one write at a time reveals a blind spot. Only nine of 43,641 omissions
+          contradict a later read. All nine repeat the same underlying observation.
+        </p>
+        <button type="button" data-study-open="entry" aria-haspopup="dialog">
+          Explore the evidence
+        </button>
+      </div>
+    </section>
     <footer id="sources"></footer>
     <dialog id="library" aria-labelledby="libtitle"></dialog>
     <div id="toast" role="status"></div>
     <noscript>Enable JavaScript to run these experiments in your browser.</noscript>
     <script type="module" src="./app.js"></script>
+    <script type="module" src="./study.js"></script>
   </body>
 </html>
