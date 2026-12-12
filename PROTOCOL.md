@@ -29,3 +29,7 @@ Source row numbers in the late slice count from its first full record.
 ## Correctness experiments
 
 Use an independent per-key register specification with Porcupine to check completed operations, including all measured workloads. Audit real process exits after an acknowledgement, a minority unable to confirm a write, divergent uncommitted suffix repair, request retries and a restart of all three nodes. If a timed-out operation is allowed to commit, include its subsequent retry within the original invocation interval or distinctly label its outcome. A negative-control history injects a stale acknowledged read and must fail the same checker.
+
+## Carrying the batching choice into a later workload
+
+The late archive has a 32-client run for both traces under all three policies. For each trace, select a policy using only its early 32-client runs. Maximise median throughput across the three fresh clusters, breaking an exact tie on lower median p95, then policy name. Freeze that choice and evaluate it on the matching later window. Report the late measurements for every policy, the gap to the hindsight-best late throughput, and the latency difference. Recompute from individual run records. These two comparisons describe transfer across the observed windows, under the benchmark's closed-loop client load.
