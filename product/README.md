@@ -95,3 +95,15 @@ Thirty-six fresh three-process runs replayed six Twitter trace slices with nativ
 Detection measures audit sensitivity to an omitted log entry. The 32-key mapping is imposed, and these runs do not estimate replica failure rates.
 
 [Compare the results](https://quorum-kv.limingrui2.chatgpt.site/?replica=0.0) · [Reproduce the check](validation/replication/README.md) · [Aggregate results](validation/replication/results.json)
+
+## Do periodic probes help with natural key reuse?
+
+On cluster 007’s original stream, periodic reads exposed 47.5% of missing writes versus 43.6% at the end. On its write-only slice the rates were 12.5% and 12.2%.
+
+We ran 72 three-node clusters with 192 requests and 24 matched readbacks each. Twitter 015 supplies frequent writes and 007 supplies natural overwrites. A separate 007 slice retains writes in source order. Half the runs stopped the leader after request 96.
+
+Each omission is an offline sensitivity test. The leader exits were real. The write-only slice filters reads and does not represent the original traffic mix.
+
+[Explore all 5 comparisons](https://quorum-kv.limingrui2.chatgpt.site/?test=0.0) · [Run the experiment](validation/extension/README.md) · [Inspect the results](validation/extension/results.json)
+
+Run `python3 product/validation/extension/views.py --check` from the repository root with Python 3.11+ to compare every chart with the checked results. Omit `--check` to rebuild the views.

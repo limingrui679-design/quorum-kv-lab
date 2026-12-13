@@ -18,6 +18,8 @@
     "config.js": "4d6803ea325cb078118fc5731c8bb23bb9744d39f33eca5e3997a92c0ac862d4",
     "core.css": "ac052e40fe046382bbd82c5e5046a1aec351eb3194121b3758bc920fd989dd7c",
     "evidence.json": "d1e211358d010f9585a674730d6c7f015398a33326072df2a5d9575dc6b64c99",
+    "extension.js": "001f0a85bfbb9a91b97512e47e3106e785975a77feb183af6b9f254aa75c1aa1",
+    "extension.json": "32e7c21f6211c21c6e09e9c6dcb56a407b0c2fbbda3de1e44af63201439c2c09",
     "index.html": "f5997cf6ae6d8a71f8b34bf0f6530cca0d005994af0b2310b9226b471572f2aa",
     "og.png": "68de329ae922573d97806bca09669c56ed694ef681e4c3fe961706ea50f3e316",
     "quorum-bench.json": "433e769336f78d68caab7a5763012556b5b8ad2976e7c76baf5f6931b8db872a",
@@ -26,10 +28,10 @@
     "quorum-source.json": "9800ff2429a113603a2a15526c87d5189dd7cf115ad6c3c1d26de97c20c654e4",
     "quorum-traces.json": "f52a8a5d5ae9dd0011e30d1bb8e37d6fc55a8aa1b2c290ab605391f15cc8a476",
     "quorum.js": "324a8973dc138d63d956b084064c5d071613815efc2765703aecc14b4390adc1",
-    "replication.js": "0ab1f2c55c9b93c18bb04c406f16cfbf8c24e197a0a8e8ebdc0e3d8aeb0746ba",
+    "replication.js": "c26ef086d1237c12f1e16fb64c7afafc42ffb2babef1f91de09852316ac902cd",
     "replication.json": "9fd445383b465d9a72204783936070c0e4669f7b39b28a7fecbfb153e546c93c",
     "studio.js": "a39207f1a5a829af6488340d58dcb0b3089943e4a5de4b37bb0eeacd0559ae39",
-    "study.css": "07d083bdd3a512bbdbd0230fcccef3da769532999ebb572fa1409fe1c742d8c2",
+    "study.css": "06fbb65ae9201e9cdddd34ed7ed07ff308fe8469886067e3098ded6a6dea4fe6",
     "study.js": "ed5dd90a5665a031e1c2516d57a02ba38f29d4aadcacec3edae09707e9f562a3",
     "style.css": "1d44cc4b048535c02dc49fc0529e5b3638012872d879940f38fa56854c317765"
   }

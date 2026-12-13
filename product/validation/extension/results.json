@@ -1,0 +1,351 @@
+{
+  "title": "Do periodic probes help with natural key reuse?",
+  "answer": "On cluster 007’s original stream, periodic reads exposed 47.5% of missing writes versus 43.6% at the end. On its write-only slice the rates were 12.5% and 12.2%.",
+  "metric": "Detectable single-write log omissions (%)",
+  "unit": "%",
+  "digits": 2,
+  "rows": [
+    [
+      "015 original · end",
+      12.7067,
+      "146/1149 omissions · 4 overwrites · same result after leader exit"
+    ],
+    [
+      "015 original · periodic",
+      12.7067,
+      "146/1149 omissions · 4 overwrites · same result after leader exit"
+    ],
+    [
+      "007 original · end",
+      43.62934,
+      "113/259 omissions · 138 overwrites · same result after leader exit"
+    ],
+    [
+      "007 original · periodic",
+      47.49035,
+      "123/259 omissions · 138 overwrites · same result after leader exit"
+    ],
+    [
+      "007 writes · end",
+      12.23958,
+      "141/1152 omissions · 619 overwrites · same result after leader exit"
+    ],
+    [
+      "007 writes · periodic",
+      12.5,
+      "144/1152 omissions · 619 overwrites · same result after leader exit"
+    ]
+  ],
+  "method": "We ran 72 three-node clusters with 192 requests and 24 matched readbacks each. Twitter 015 supplies frequent writes and 007 supplies natural overwrites. A separate 007 slice retains writes in source order. Half the runs stopped the leader after request 96.",
+  "boundary": "Each omission is an offline sensitivity test. The leader exits were real. The write-only slice filters reads and does not represent the original traffic mix.",
+  "source": "Twitter cache traces · clusters 007 and 015",
+  "sourceUrl": "https://github.com/twitter/cache-trace/tree/1c503676d6972d4394a360e09162149a6c00f516/samples/2020Mar",
+  "details": {
+    "timings_sha256": "85d29bde1777e9d106f6748cd624383c856b6bab9709fb4037132527ed959cec",
+    "source_pins": {
+      "tools/cluster.py": "36a95acc92ffdaa34d29348f0084379b585daa7c73f71ae3f60c015af6f8e500",
+      "product/validation/replication/experiment.py": "46e16de8b51dfe63ed71e04c34ecbbc85041cf5581e1405a51520e809b626fb0"
+    },
+    "input_sha256": {
+      "7": [
+        "6a453e6aeab25d8ee09d0efee04ce352d73605e83a0462802ef2c97d517305de",
+        "6a35cc970f5c53c371eccbf3068ab19336de8078a8e9e748435713d241560ce3",
+        "51115e4d8d1434df556671aab7a92a2b0fc7b035fcdd962fa7300c250a8849a6"
+      ],
+      "15": [
+        "97fdb5eab4a569d64861151f1b75b173171aa6632baec48e536221f3c61b0b74",
+        "0bb7d27883dd0eebf8ab3df7f714023a2006244c209edd629101e2272b13f496",
+        "593379481371e69724d04ebb9d23eb7480616a88c11cd8df01e012bc66c8ce14"
+      ]
+    },
+    "election_count": 36,
+    "median_election_ms": 558.46,
+    "panels": [
+      {
+        "trace": "015 original",
+        "end": [
+          {
+            "leader_exit": false,
+            "writes": 1149,
+            "overwrites": 4,
+            "base_witnesses": 2,
+            "witnesses": 146,
+            "witness_by_slice": [
+              24,
+              24,
+              24,
+              26,
+              24,
+              24
+            ],
+            "median_elapsed_ms": 626.48,
+            "probe_p50_p95_ms": [
+              18.0129,
+              22.6092
+            ]
+          },
+          {
+            "leader_exit": true,
+            "writes": 1149,
+            "overwrites": 4,
+            "base_witnesses": 2,
+            "witnesses": 146,
+            "witness_by_slice": [
+              24,
+              24,
+              24,
+              26,
+              24,
+              24
+            ],
+            "median_elapsed_ms": 1127.761,
+            "probe_p50_p95_ms": [
+              14.0164,
+              17.1912
+            ]
+          }
+        ],
+        "periodic": [
+          {
+            "leader_exit": false,
+            "writes": 1149,
+            "overwrites": 4,
+            "base_witnesses": 2,
+            "witnesses": 146,
+            "witness_by_slice": [
+              24,
+              24,
+              24,
+              26,
+              24,
+              24
+            ],
+            "median_elapsed_ms": 639.747,
+            "probe_p50_p95_ms": [
+              18.1562,
+              23.0767
+            ]
+          },
+          {
+            "leader_exit": true,
+            "writes": 1149,
+            "overwrites": 4,
+            "base_witnesses": 2,
+            "witnesses": 146,
+            "witness_by_slice": [
+              24,
+              24,
+              24,
+              26,
+              24,
+              24
+            ],
+            "median_elapsed_ms": 1174.569,
+            "probe_p50_p95_ms": [
+              15.9758,
+              21.0811
+            ]
+          }
+        ],
+        "paired_gain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trace": "007 original",
+        "end": [
+          {
+            "leader_exit": false,
+            "writes": 259,
+            "overwrites": 138,
+            "base_witnesses": 9,
+            "witnesses": 113,
+            "witness_by_slice": [
+              20,
+              19,
+              18,
+              19,
+              18,
+              19
+            ],
+            "median_elapsed_ms": 1170.09,
+            "probe_p50_p95_ms": [
+              18.7407,
+              22.4526
+            ]
+          },
+          {
+            "leader_exit": true,
+            "writes": 259,
+            "overwrites": 138,
+            "base_witnesses": 9,
+            "witnesses": 113,
+            "witness_by_slice": [
+              20,
+              19,
+              18,
+              19,
+              18,
+              19
+            ],
+            "median_elapsed_ms": 1527.4535,
+            "probe_p50_p95_ms": [
+              14.1311,
+              15.9565
+            ]
+          }
+        ],
+        "periodic": [
+          {
+            "leader_exit": false,
+            "writes": 259,
+            "overwrites": 138,
+            "base_witnesses": 9,
+            "witnesses": 123,
+            "witness_by_slice": [
+              20,
+              21,
+              22,
+              21,
+              19,
+              20
+            ],
+            "median_elapsed_ms": 1133.1385,
+            "probe_p50_p95_ms": [
+              20.157,
+              23.6998
+            ]
+          },
+          {
+            "leader_exit": true,
+            "writes": 259,
+            "overwrites": 138,
+            "base_witnesses": 9,
+            "witnesses": 123,
+            "witness_by_slice": [
+              20,
+              21,
+              22,
+              21,
+              19,
+              20
+            ],
+            "median_elapsed_ms": 1666.0205,
+            "probe_p50_p95_ms": [
+              15.8066,
+              22.7527
+            ]
+          }
+        ],
+        "paired_gain": [
+          0,
+          2,
+          4,
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "trace": "007 writes",
+        "end": [
+          {
+            "leader_exit": false,
+            "writes": 1152,
+            "overwrites": 619,
+            "base_witnesses": 0,
+            "witnesses": 141,
+            "witness_by_slice": [
+              23,
+              24,
+              24,
+              23,
+              24,
+              23
+            ],
+            "median_elapsed_ms": 865.6935,
+            "probe_p50_p95_ms": [
+              20.3054,
+              23.1551
+            ]
+          },
+          {
+            "leader_exit": true,
+            "writes": 1152,
+            "overwrites": 619,
+            "base_witnesses": 0,
+            "witnesses": 141,
+            "witness_by_slice": [
+              23,
+              24,
+              24,
+              23,
+              24,
+              23
+            ],
+            "median_elapsed_ms": 1285.2065,
+            "probe_p50_p95_ms": [
+              14.8012,
+              16.6707
+            ]
+          }
+        ],
+        "periodic": [
+          {
+            "leader_exit": false,
+            "writes": 1152,
+            "overwrites": 619,
+            "base_witnesses": 0,
+            "witnesses": 144,
+            "witness_by_slice": [
+              24,
+              24,
+              24,
+              24,
+              24,
+              24
+            ],
+            "median_elapsed_ms": 843.71,
+            "probe_p50_p95_ms": [
+              19.5706,
+              23.0161
+            ]
+          },
+          {
+            "leader_exit": true,
+            "writes": 1152,
+            "overwrites": 619,
+            "base_witnesses": 0,
+            "witnesses": 144,
+            "witness_by_slice": [
+              24,
+              24,
+              24,
+              24,
+              24,
+              24
+            ],
+            "median_elapsed_ms": 1265.392,
+            "probe_p50_p95_ms": [
+              16.6468,
+              22.8643
+            ]
+          }
+        ],
+        "paired_gain": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    ]
+  }
+}
