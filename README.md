@@ -15,6 +15,8 @@ Step through a replicated write during a partition. Inspect the journal, acknowl
 
 A three-process Go key-value store lets you follow a write from the client into replicated journals. Compare three batching policies on public cache traces, then replay the cluster through leader exits, a partition and a restart.
 
+**Which state survives a partial write?** The [restart experiment](comparisons/RESTARTS.md) checks every frame in nine archived replica logs. Across 1,146 on-disk reopens, the recovered votes, log suffixes, committed values and client replies matched a separate Python reconstruction. The decoder also checks 251,012 possible byte cuts in memory.
+
 [**Explore throughput and replay the faults**](https://limingrui679-design.github.io/quorum-kv-lab/) · [Project guide](PROJECT_GUIDE.md) · [Replication implementation](raft/)
 
 ![Commit throughput and tail latency across client concurrency levels on the Twitter trace replay](results/performance.png)

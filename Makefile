@@ -9,5 +9,6 @@ test:
 	$(GO) test -race ./...
 verify: all
 	$(PYTHON) tools/verify.py results
+	$(PYTHON) -m comparisons.journal_cuts
 demo: all
 	$(PYTHON) tools/faults.py --out runs/fault-demo

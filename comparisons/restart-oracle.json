@@ -1,0 +1,119 @@
+{
+  "trial-1/journals/replica-0.wal.gz": {
+    "bytes": 24623,
+    "committed_commands": 372,
+    "frames": 49,
+    "kinds": {
+      "commit": 22,
+      "entries": 22,
+      "term": 5
+    },
+    "source_sha256": "23fbf906a5df85cfa0f1d7a94f2e65d529d1b38db619ac2ce59708b98ca74f54",
+    "states_sha256": "d2bea0fd1063ea099bfe5e715e767916d65511445ffaa0321ffb4c23091ce70a",
+    "superseded_entries": 0
+  },
+  "trial-1/journals/replica-1.wal.gz": {
+    "bytes": 29848,
+    "committed_commands": 372,
+    "frames": 172,
+    "kinds": {
+      "commit": 78,
+      "entries": 79,
+      "term": 15
+    },
+    "source_sha256": "053349271d3414eca52f3b41477e73fadd677f3abc31a82cd04af3e065acc0fe",
+    "states_sha256": "94e1f65d8474296eb36db3bc9905d6416bc20fa098f18a86bb1217dac94aed60",
+    "superseded_entries": 0
+  },
+  "trial-1/journals/replica-2.wal.gz": {
+    "bytes": 29638,
+    "committed_commands": 372,
+    "frames": 165,
+    "kinds": {
+      "commit": 76,
+      "entries": 76,
+      "term": 13
+    },
+    "source_sha256": "51e3b1141eb722550bacfcf6f3a029a6d721ee58200a8cdaeb141c79746ed564",
+    "states_sha256": "7008774ba5a2fda6fc4ff1958ab6d21d287755dbf0f5445ab7fbad5093ed69a0",
+    "superseded_entries": 1
+  },
+  "trial-2/journals/replica-0.wal.gz": {
+    "bytes": 29207,
+    "committed_commands": 372,
+    "frames": 159,
+    "kinds": {
+      "commit": 76,
+      "entries": 77,
+      "term": 6
+    },
+    "source_sha256": "e7d0f8da586feaf9335a6c50b73493b9c157b73e0a863d79de6e5c0cf5056ad0",
+    "states_sha256": "83bd3d20cfe202a2fd91816e4da17dd2e63f3bbc1d638fc2b53ced70fa34dce2",
+    "superseded_entries": 0
+  },
+  "trial-2/journals/replica-1.wal.gz": {
+    "bytes": 24788,
+    "committed_commands": 372,
+    "frames": 55,
+    "kinds": {
+      "commit": 24,
+      "entries": 24,
+      "term": 7
+    },
+    "source_sha256": "5d1b986e6372cb23889120dc95a8d43ecf5be33aa4e39799047b21fe7b86ba14",
+    "states_sha256": "934ffa15278eee5ad3abcdccca45e89ad04a46004207c63bc7e4a4b09046fe54",
+    "superseded_entries": 0
+  },
+  "trial-2/journals/replica-2.wal.gz": {
+    "bytes": 29292,
+    "committed_commands": 372,
+    "frames": 159,
+    "kinds": {
+      "commit": 75,
+      "entries": 76,
+      "term": 8
+    },
+    "source_sha256": "d0d431b40274d0edc4d95dd6aecbe362f292aa4e4d7c8042174b44532cdb7a64",
+    "states_sha256": "caf78cd38dc74d015d8a10663e1838931ce1b29bc9f0e7bdb08fd65df18fd327",
+    "superseded_entries": 1
+  },
+  "trial-3/journals/replica-0.wal.gz": {
+    "bytes": 29626,
+    "committed_commands": 372,
+    "frames": 168,
+    "kinds": {
+      "commit": 78,
+      "entries": 79,
+      "term": 11
+    },
+    "source_sha256": "46774729ffa8591ce5e8cc6f9242240d36e7803588eba11de30a88a393668747",
+    "states_sha256": "d881d32c4ab55778b22141a21f3eef3836eff5c603774288cd5c6271ccca7d2b",
+    "superseded_entries": 0
+  },
+  "trial-3/journals/replica-1.wal.gz": {
+    "bytes": 24579,
+    "committed_commands": 372,
+    "frames": 49,
+    "kinds": {
+      "commit": 22,
+      "entries": 22,
+      "term": 5
+    },
+    "source_sha256": "541816a0c4722e70b148259976e113b76dd51955fd1bfdfed74e7d5f55e681e4",
+    "states_sha256": "7de0945290be3177c8340bf78bac6f458515c8764f8f4fd2717a59669b76e76a",
+    "superseded_entries": 0
+  },
+  "trial-3/journals/replica-2.wal.gz": {
+    "bytes": 29411,
+    "committed_commands": 372,
+    "frames": 161,
+    "kinds": {
+      "commit": 76,
+      "entries": 76,
+      "term": 9
+    },
+    "source_sha256": "e6b3a333c684c3286e60899a041cae36577109adada4d3c5ebcd05570820ee44",
+    "states_sha256": "4e6912b9ae732f077620010fcaef212bd262de350afbdfeed7c5687e8b8c15d1",
+    "superseded_entries": 1
+  }
+}

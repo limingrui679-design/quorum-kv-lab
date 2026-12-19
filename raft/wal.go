@@ -79,6 +79,34 @@ type journal struct {
 	syncs uint64
 }
 
+// EOF means that the next frame never started. Once a byte has arrived,
+// only ErrUnexpectedEOF permits truncation. Keep other I/O errors intact.
+func readFrame(r io.Reader, pos int64) (frame, int64, error) {
+	var head [8]byte
+	if _, err := io.ReadFull(r, head[:]); err != nil {
+		return frame{}, 0, err
+	}
+	length := binary.LittleEndian.Uint32(head[:4])
+	if length == 0 || length > maxFrame {
+		return frame{}, 0, fmt.Errorf("invalid frame at %d", pos)
+	}
+	payload := make([]byte, length)
+	if _, err := io.ReadFull(r, payload); err != nil {
+		if err == io.EOF {
+			err = io.ErrUnexpectedEOF
+		}
+		return frame{}, 0, err
+	}
+	if crc32.ChecksumIEEE(payload) != binary.LittleEndian.Uint32(head[4:]) {
+		return frame{}, 0, fmt.Errorf("checksum mismatch at %d", pos)
+	}
+	var entry frame
+	if err := json.Unmarshal(payload, &entry); err != nil {
+		return frame{}, 0, err
+	}
+	return entry, int64(8 + length), nil
+}
+
 // A short final frame can result from process interruption. A complete frame
 // with a bad checksum is reported rather than discarded.
 func openJournal(dir string) (*journal, hardState, error) {
@@ -107,40 +135,19 @@ func openJournal(dir string) (*journal, hardState, error) {
 	}
 	var pos int64
 	for {
-		var head [8]byte
-		_, err = io.ReadFull(f, head[:])
-		if err == io.EOF {
+		entry, size, readErr := readFrame(f, pos)
+		if readErr == io.EOF {
 			break
 		}
-		torn := err == io.ErrUnexpectedEOF
-		if err != nil && !torn {
-			return fail(err)
-		}
-		if !torn {
-			length := binary.LittleEndian.Uint32(head[:4])
-			if length == 0 || length > maxFrame {
-				return fail(fmt.Errorf("invalid frame at %d", pos))
-			}
-			payload := make([]byte, length)
-			_, err = io.ReadFull(f, payload)
-			torn = err == io.ErrUnexpectedEOF || err == io.EOF
-			if err != nil && !torn {
+		if readErr == nil {
+			if err = s.apply(entry); err != nil {
 				return fail(err)
 			}
-			if !torn {
-				if crc32.ChecksumIEEE(payload) != binary.LittleEndian.Uint32(head[4:]) {
-					return fail(fmt.Errorf("checksum mismatch at %d", pos))
-				}
-				var entry frame
-				if err = json.Unmarshal(payload, &entry); err != nil {
-					return fail(err)
-				}
-				if err = s.apply(entry); err != nil {
-					return fail(err)
-				}
-				pos += int64(8 + length)
-				continue
-			}
+			pos += size
+			continue
+		}
+		if readErr != io.ErrUnexpectedEOF {
+			return fail(readErr)
 		}
 		if err = f.Truncate(pos); err != nil {
 			return fail(err)
