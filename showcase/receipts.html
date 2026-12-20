@@ -100,6 +100,8 @@
           can erase another writer’s update.
         </p>
         <p>
+          A disconnect only counts if the relay first received a successful
+          upstream reply. An earlier connection failure stops the trial.
           The checker reconstructs all 6,348 logical operations, compares 54
           journal snapshots and requires every conflict to be rejected. The
           workload uses public Twitter cache trace keys and operations from two

@@ -6,6 +6,7 @@ import http.client
 import json
 import time
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
@@ -14,13 +15,40 @@ from tools.cluster import CLOCK, Cluster
 from .protocol import OFFSETS, POLICIES, command, ensure, plan
 
 
+class Relay(HTTPServer):
+    """A failed upstream exchange must escape handle_request with its original cause."""
+
+    def handle_error(self, request, client_address):
+        # Raising skips BaseServer's subsequent shutdown_request call.
+        self.shutdown_request(request)
+        raise
+
+
+def send_once(cluster, leader, cmd):
+    # Separate the node transport from both long-lived status connections and
+    # the client-facing EOF. Never retry a POST with an uncertain outcome.
+    upstream = http.client.HTTPConnection("127.0.0.1", cluster.ports[leader], timeout=6)
+    try:
+        upstream.request(
+            "POST",
+            "/op",
+            json.dumps(cmd).encode(),
+            {"Content-Type": "application/json", "Connection": "close"},
+        )
+        response = upstream.getresponse()
+        ensure(response.status == 200, "unexpected node status")
+        return json.loads(response.read())
+    finally:
+        upstream.close()
+
+
 class DropSuccess(BaseHTTPRequestHandler):
     """Forward the request. Close the client socket without writing a status line."""
 
     def do_POST(self):
         data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         ensure(self.path == "/op", "wrong route")
-        reply = self.server.cluster.send(self.server.leader, "/op", data)
+        reply = send_once(self.server.cluster, self.server.leader, data)
         self.server.observed = (data, reply, CLOCK() - self.server.cluster.origin)
         self.close_connection = True
 
@@ -34,6 +62,7 @@ def disconnect(relay, cmd):
     try:
         client.request("POST", "/op", json.dumps(cmd).encode())
         relay.handle_request()
+        ensure(relay.observed is not None, "relay did not record an upstream response")
         try:
             client.getresponse()
         except http.client.RemoteDisconnected:
@@ -85,7 +114,13 @@ def exercise(dest, policy, offset):
     folder.mkdir(parents=True, exist_ok=False)
     cases = plan(offset)
     events = {}
-    with Cluster(policy) as c:
+    with Cluster(policy) as c, ExitStack() as cleanup:
+        # Status polling uses a different pool of persistent connections.
+        def close_status():
+            for connection in getattr(c.local, "connections", {}).values():
+                connection.close()
+
+        cleanup.callback(close_status)
 
         def mark(name):
             events[name] = s = barrier(c)
@@ -94,7 +129,7 @@ def exercise(dest, policy, offset):
         def submit(step, row):
             cmd = command(row, step)
             call = CLOCK() - c.origin
-            reply = c.send(leader, "/op", cmd)
+            reply = send_once(c, leader, cmd)
             end = CLOCK() - c.origin
             if step == "conflict":
                 ensure(
@@ -124,11 +159,18 @@ def exercise(dest, policy, offset):
 
         leader = mark("initial")
         phase("seed")
-        with HTTPServer(("127.0.0.1", 0), DropSuccess) as relay:
+        with Relay(("127.0.0.1", 0), DropSuccess) as relay:
             relay.cluster = c
             relay.leader = leader
             relay.timeout = 5
-            events["lost"] = [disconnect(relay, command(row, "lost")) for row in cases]
+            try:
+                events["lost"] = [
+                    disconnect(relay, command(row, "lost")) for row in cases
+                ]
+            except Exception:
+                # Include any node crash in the failure chain before cleanup.
+                c.statuses()
+                raise
         old = leader
         c.kill(old)
         events["killed"] = CLOCK() - c.origin

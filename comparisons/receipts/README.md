@@ -32,6 +32,10 @@ The comparison is deliberately sensitive to stale effects. With a new ID, the sa
 
 The traces supply request keys and mapped operations. Networking, forced exits, values, overwrites and the delete controls are local experiments. The fault point follows a successful upstream reply. An ambiguous failure before commitment, receipt expiration, external network latency and other fault schedules require separate tests.
 
+## Separating the intended cut from an upstream failure
+
+A node connection can fail before the relay has received a response. During a macOS CI run an upstream reset produced a second error when the harness tried to unpack an empty observation. The collector now isolates each operation on its own upstream connection, preserves the original exception and closes both sockets on failure. A deterministic test injects a reset and an unsuccessful server reply. Neither can qualify as a successful cut. The published timings come from the original nine completed trials, which each have all three timestamps and a successful upstream reply for every drop.
+
 ## Reproduce
 
 Use Go 1.23+ and Python 3.10+ from the repository root. The input traces are included. No external service is contacted by the test. Go may download its pinned dependency during the build.

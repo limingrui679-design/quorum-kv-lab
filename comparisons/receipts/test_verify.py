@@ -5,7 +5,10 @@ import tempfile
 import unittest
 from pathlib import Path
 from shutil import copytree
+from types import SimpleNamespace
+from unittest.mock import patch
 
+from .collect import DropSuccess, Relay, disconnect
 from .protocol import DATA, plan
 from .verify import check_phases, durable, read
 
@@ -58,6 +61,28 @@ class ReceiptChecks(unittest.TestCase):
             )
             with self.assertRaises(ValueError):
                 durable(folder, self.prefixes, self.e)
+
+    def test_reset_before_ack_is_never_a_successful_cut(self):
+        with Relay(("127.0.0.1", 0), DropSuccess) as relay:
+            relay.cluster = SimpleNamespace(origin=0)
+            relay.leader = 0
+            relay.timeout = 2
+            with patch(
+                "comparisons.receipts.collect.send_once",
+                side_effect=ConnectionResetError("before confirmation"),
+            ) as upstream:
+                with self.assertRaisesRegex(
+                    ConnectionResetError, "before confirmation"
+                ):
+                    disconnect(relay, self.e["lost"][0]["cmd"])
+                upstream.assert_called_once()
+                self.assertIsNone(relay.observed)
+            with patch(
+                "comparisons.receipts.collect.send_once",
+                return_value={"ok": False, "error": "retry"},
+            ):
+                with self.assertRaisesRegex(ValueError, "upstream did not confirm"):
+                    disconnect(relay, self.e["lost"][0]["cmd"])
 
     def test_distinct_offsets(self):
         rows = [c["id"] for offset in (0, 500, 1000) for c in plan(offset)]
