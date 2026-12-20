@@ -94,6 +94,12 @@
       <section id="evidence">
         <h2>What the logs establish</h2>
         <p>
+          How much history would a bounded cache need? In a replay that keeps
+          the newest distinct request IDs, 288 slots cover the first retry wave
+          and 384 cover the wave after restart. The running clusters kept the
+          full history. <a href="https://quorum-kv.limingrui2.chatgpt.site/?view=lab&amp;limit=320&amp;pick=1#lab">Try a 320-slot limit</a>.
+        </p>
+        <p>
           Across nine fresh local clusters, the relay withheld 864 replies. A
           client retry keeps the original ID. A fresh ID issues a new operation.
           For a read, that can return a newer value. For a write or delete, it

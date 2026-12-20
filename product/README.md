@@ -6,6 +6,14 @@ Step through a replicated write during a partition. Inspect the journal, acknowl
 
 [![Failure lab · desktop screenshot](screens/desktop.png)](https://quorum-kv.limingrui2.chatgpt.site/#lab)
 
+## [How much retry history should a server keep?](https://quorum-kv.limingrui2.chatgpt.site/?view=lab&limit=320&pick=1#lab)
+
+At restart, a hypothetical 320-entry FIFO cache would still hold 288 of the 864 withheld responses. Move the limit to 384, then inspect the oldest request in a recorded trial.
+
+[![Interactive comparison](screens/decision.png)](https://quorum-kv.limingrui2.chatgpt.site/?view=lab&limit=320&pick=1#lab)
+
+[Method, source records and replication](decisions/README.md)
+
 ## Try it
 
 Follow the partition trace to the fourth step. One replica has the entry and the client still lacks an acknowledgement. Advance until the client receives one, then inspect the conflict and compare the committed prefixes. Open the consistency check to examine the read history.

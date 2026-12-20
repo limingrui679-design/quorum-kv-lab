@@ -25,6 +25,10 @@ A three-process Go key-value store lets you follow a write from the client into 
 
 At eight concurrent clients on the early write-heavy trace, fixed batching reached **441 requests/s**, versus **189 requests/s** for queue-draining batching. At 32 clients, the better choice depended on the workload. Using only the early slice to select a policy yielded **759 requests/s** with queue-draining batching on the later cluster-012 slice and **764 requests/s** with fixed batching on cluster 017. Both choices retained first place across these two trace pairs. [Experiment and repetitions](results/REPORT.md) · [Paired comparison](comparisons/window_transfer.py)
 
+**[How much retry history should a server keep?](https://quorum-kv.limingrui2.chatgpt.site/?view=lab&limit=320&pick=1#lab)** · [Replication](product/decisions/README.md)
+
+At restart, a hypothetical 320-entry FIFO cache would still hold 288 of the 864 withheld responses. Move the limit to 384, then inspect the oldest request in a recorded trial.
+
 ## Select a policy for a latency deadline
 
 At 32 clients on cluster 012, selecting on 50 ms picked queue-draining batches in the early trace; the later trace sustained **743.3** deadline-qualified requests/s. Tightening that budget to 25 ms picked fixed batching and yielded **8.0** requests/s. The replay inspects measured client call/end timestamps and excludes warm-up. Each rate is the median of three fresh clusters. These are local process measurements on replayed public cache requests. [Compare on-time completions](https://limingrui679-design.github.io/quorum-kv-lab/#follow-up) · [Inspect the selection rule](comparisons/deadline_transfer.py)

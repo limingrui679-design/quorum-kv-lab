@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>What if the reply disappears? · Quorum KV Lab</title>
+    <link rel="stylesheet" href="receipts.css" />
+    <script defer src="receipt-data.js"></script>
+    <script defer src="receipts.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to experiment</a>
+    <header>
+      <a href="./#lab">▤ Failure lab</a>
+      <nav>
+        <a href="#evidence">Protocol</a
+        ><a href="receipts.csv" download>Trial CSV ↓</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="title">
+        <div>
+          <p class="eyebrow">Three replicas &nbsp; / &nbsp; Retry experiment</p>
+          <h1>The reply never arrived.<br />Did the write stick?</h1>
+          <p>
+            We closed the connection after a successful response reached the
+            relay. See what happened when a client tried again after a new
+            leader took over and another writer changed the key.
+          </p>
+        </div>
+        <div class="summary">
+          <strong>3,456 <span>/ 3,456</span></strong
+          >same-ID retries returned the original reply
+          <p>
+            <b>0</b> extra entries during retry waves<br /><b>1,728</b>
+            conflicting payloads rejected
+          </p>
+        </div>
+      </div>
+      <section class="console" aria-labelledby="trial">
+        <h2 id="trial">Replay a recorded request</h2>
+        <div class="filters">
+          <label
+            >Batch policy<select id="policy">
+              <option value="adaptive">Queue-draining</option>
+              <option value="single">Single</option>
+              <option value="fixed">Fixed</option>
+            </select></label
+          >
+          <label
+            >Slice offset<select id="start">
+              <option>0</option>
+              <option>500</option>
+              <option>1000</option>
+            </select></label
+          >
+          <label
+            >Trace window<select id="trace">
+              <option value="0">012 · early</option>
+              <option value="1">012 · late</option>
+              <option value="2">017 · early</option>
+              <option value="3">017 · late</option>
+            </select></label
+          >
+          <label>Source row / operation<select id="case"></select></label>
+        </div>
+        <div class="chooser">
+          <button id="prev" aria-label="Previous request">←</button
+          ><span id="pos"></span
+          ><button id="next" aria-label="Next request">→</button>
+        </div>
+        <p class="focus" id="focus" aria-live="polite"></p>
+        <div class="events">
+          <ol id="line"></ol>
+          <div>
+            <div class="control">
+              <p class="eyebrow">Original request ID</p>
+              <h3 id="reuse"></h3>
+              <p id="same"></p>
+            </div>
+            <div class="control alt">
+              <p class="eyebrow">New request ID · control</p>
+              <h3 id="changed"></h3>
+              <p id="fresh"></p>
+            </div>
+          </div>
+        </div>
+        <p class="note">
+          Times start at the original call. They include work on other keys.
+          Each wave sends two identical attempts and one conflicting payload per
+          ID. The new-ID control runs after both waves.
+        </p>
+      </section>
+      <section id="evidence">
+        <h2>What the logs establish</h2>
+        <p>
+          How much history would a bounded cache need? In a replay that keeps
+          the newest distinct request IDs, 288 slots cover the first retry wave
+          and 384 cover the wave after restart. The running clusters kept the
+          full history. <a href="https://quorum-kv.limingrui2.chatgpt.site/?view=lab&amp;limit=320&amp;pick=1#lab">Try a 320-slot limit</a>.
+        </p>
+        <p>
+          Across nine fresh local clusters, the relay withheld 864 replies. A
+          client retry keeps the original ID. A fresh ID issues a new operation.
+          For a read, that can return a newer value. For a write or delete, it
+          can erase another writer’s update.
+        </p>
+        <p>
+          A disconnect only counts if the relay first received a successful
+          upstream reply. An earlier connection failure stops the trial.
+          The checker reconstructs all 6,348 logical operations, compares 54
+          journal snapshots and requires every conflict to be rejected. The
+          workload uses public Twitter cache trace keys and operations from two
+          windows of clusters 012 and 017. The older values, overwrites, deletes
+          and failures are controlled inputs.
+        </p>
+        <p>
+          <a
+            href="https://github.com/limingrui679-design/quorum-kv-lab/tree/808742d26567450053029ed74ba7b3858f915755/comparisons/receipts"
+            >Inspect raw attempts, replay code and attribution ↗</a
+          >
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
