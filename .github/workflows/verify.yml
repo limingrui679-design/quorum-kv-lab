@@ -19,11 +19,18 @@ jobs:
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
           go-version: ${{ matrix.go }}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
       - run: go vet ./... && make all test
       - name: Kill and restart race-instrumented replicas
         run: |
           go build -race -o bin/kvnode-race ./cmd/kvnode
           KVNODE="$PWD/bin/kvnode-race" GORACE="halt_on_error=1" python3 tools/faults.py --out "$RUNNER_TEMP/kv-faults"
+      - name: Cut confirmed replies, rotate the leader and reopen all three race-instrumented replicas
+        run: |
+          KVNODE="$PWD/bin/kvnode-race" GORACE="halt_on_error=1" python3 -m comparisons.receipts.collect "$RUNNER_TEMP/receipt" --smoke
+          python3 -m comparisons.receipts.verify "$RUNNER_TEMP/receipt" --smoke
   published-histories:
     runs-on: ubuntu-latest
     timeout-minutes: 10
