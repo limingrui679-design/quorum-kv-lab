@@ -321,9 +321,9 @@ func (n *Node) replicate(peer int) bool {
 		return false
 	}
 	next := n.next[peer]
-	end := min(next+32, len(n.h.log))
+	prefix := catchUpPrefix(n.h.log[next:])
 	req := appendRequest{Term: n.h.term, Leader: n.id, Previous: next - 1, PreviousTerm: n.h.log[next-1].Term,
-		Commit: n.h.commit, Entries: append([]Entry(nil), n.h.log[next:end]...)}
+		Commit: n.h.commit, Entries: append([]Entry(nil), prefix...)}
 	n.mu.Unlock()
 	var res appendResponse
 	if !n.post(peer, "/raft/append", req, &res) {
@@ -383,7 +383,7 @@ func (n *Node) Status() Stats {
 }
 
 func (n *Node) Submit(ctx context.Context, c Command) Reply {
-	if c.ID == "" || c.Key == "" || len(c.ID) > 128 || len(c.Key) > 1024 || len(c.Value) > 8192 ||
+	if c.ID == "" || c.Key == "" || len(c.ID) > maxID || len(c.Key) > maxKey || len(c.Value) > maxValue ||
 		(c.Op != "get" && c.Op != "put" && c.Op != "delete") {
 		return Reply{Error: "invalid command"}
 	}
@@ -428,7 +428,7 @@ func (n *Node) batchLoop() {
 				}
 				wait.Stop()
 			case "adaptive":
-				available := min(31, len(n.queue))
+				available := min(batchLimit-1, len(n.queue))
 				for i := 0; i < available; i++ {
 					group = append(group, <-n.queue)
 				}

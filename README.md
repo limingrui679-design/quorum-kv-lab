@@ -17,6 +17,8 @@ A three-process Go key-value store lets you follow a write from the client into 
 
 **A committed write loses its reply. Is it safe to retry?** A loopback relay cut 864 confirmed responses. After leader replacement and a full restart, 3,456 same-ID retries returned the original result without adding log entries. In the new-ID control, 423 writes or deletes displaced a newer value and 441 reads returned a different response. [Replay a specific request](https://limingrui679-design.github.io/quorum-kv-lab/receipts.html) · [Inspect 54 journal snapshots and the controls](comparisons/receipts/)
 
+**Can a lagging replica catch up?** A byte budget now keeps complete log entries together while splitting large transfers. All 6,000 commands across four public cache slices retained their receipts after the receiver restarted. A separate large-value fixture that previously stalled recovered all 384 receipts in 12 requests. [Compare payload sizes and replay both checks](comparisons/CATCHUP.md)
+
 **Which state survives a partial write?** The [restart experiment](comparisons/RESTARTS.md) checks every frame in nine archived replica logs. Across 1,146 on-disk reopens, the recovered votes, log suffixes, committed values and client replies matched a separate Python reconstruction. The decoder also checks 251,012 possible byte cuts in memory.
 
 [**Explore throughput and replay the faults**](https://limingrui679-design.github.io/quorum-kv-lab/) · [Project guide](PROJECT_GUIDE.md) · [Replication implementation](raft/)
